@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.1] - 2026-12-06
+
+### Fixed
+
+- Show only the color controls a light supports in the light popup ([#76](https://github.com/knowald/ha-hearth/pull/76))
+- Start vacuum cleaning modes that are button helpers ([#77](https://github.com/knowald/ha-hearth/pull/77))
+- Show the whole camera picture in the camera popup ([#78](https://github.com/knowald/ha-hearth/pull/78))
+
 ## [0.12.0] - 2026-11-26
 
 ### Changed
@@ -357,6 +365,7 @@
 
 - Make blur work everywhere in the application
 
+[0.12.1]: https://github.com/knowald/ha-hearth/releases/tag/0.12.1
 [0.12.0]: https://github.com/knowald/ha-hearth/releases/tag/0.12.0
 [0.11.0]: https://github.com/knowald/ha-hearth/releases/tag/0.11.0
 [0.10.1]: https://github.com/knowald/ha-hearth/releases/tag/0.10.1
