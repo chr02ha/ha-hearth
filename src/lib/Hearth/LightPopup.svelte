@@ -94,30 +94,36 @@
 			</div>
 		{/each}
 	</div>
+{/if}
 
+{#if view.dimmable && (view.supportsTemp || view.supportsColor || supportsWhite)}
 	<div class="color-header">
 		<div class="color-label">{$lang('hearth_color')}</div>
 		<div class="tabs">
-			<div
-				class="tab pressable"
-				class:active={mode === 'temp'}
-				onclick={() => (tabChoice = 'temp')}
-				role="button"
-				tabindex="0"
-				onkeydown={(event) => activateOnKeyboard(event, () => (tabChoice = 'temp'))}
-			>
-				{$lang('color_temp')}
-			</div>
-			<div
-				class="tab pressable"
-				class:active={mode === 'color'}
-				onclick={() => (tabChoice = 'color')}
-				role="button"
-				tabindex="0"
-				onkeydown={(event) => activateOnKeyboard(event, () => (tabChoice = 'color'))}
-			>
-				{$lang('color')}
-			</div>
+			{#if view.supportsTemp}
+				<div
+					class="tab pressable"
+					class:active={mode === 'temp'}
+					onclick={() => (tabChoice = 'temp')}
+					role="button"
+					tabindex="0"
+					onkeydown={(event) => activateOnKeyboard(event, () => (tabChoice = 'temp'))}
+				>
+					{$lang('color_temp')}
+				</div>
+			{/if}
+			{#if view.supportsColor}
+				<div
+					class="tab pressable"
+					class:active={mode === 'color'}
+					onclick={() => (tabChoice = 'color')}
+					role="button"
+					tabindex="0"
+					onkeydown={(event) => activateOnKeyboard(event, () => (tabChoice = 'color'))}
+				>
+					{$lang('color')}
+				</div>
+			{/if}
 			{#if supportsWhite}
 				<div
 					class="tab pressable"
@@ -134,7 +140,7 @@
 		</div>
 	</div>
 
-	{#if mode === 'temp'}
+	{#if mode === 'temp' && view.supportsTemp}
 		<div
 			class="temp-bar"
 			use:horizontalDrag={{
@@ -149,7 +155,7 @@
 			<span class="kelvin">{kelvinLabel}</span>
 			<span>{$lang('hearth_daylight')}</span>
 		</div>
-	{:else if mode === 'color'}
+	{:else if mode === 'color' && view.supportsColor}
 		<div class="swatches">
 			{#each SWATCH_COLORS as swatch (swatch)}
 				<div

@@ -72,6 +72,31 @@ describe('Hearth store view helpers', () => {
 		expect(view({}).dimmable).toBe(true);
 	});
 
+	it('offers only the color controls a light reports', () => {
+		const view = (attributes: Record<string, unknown>) =>
+			lightViewFor('light.desk', { 'light.desk': { state: 'on', attributes } } as never, {});
+		expect(view({ supported_color_modes: ['brightness'] })).toMatchObject({
+			supportsTemp: false,
+			supportsColor: false
+		});
+		expect(view({ supported_color_modes: ['color_temp'] })).toMatchObject({
+			supportsTemp: true,
+			supportsColor: false,
+			mode: 'temp'
+		});
+		expect(view({ supported_color_modes: ['hs'] })).toMatchObject({
+			supportsTemp: false,
+			supportsColor: true,
+			mode: 'color'
+		});
+		expect(view({ supported_color_modes: ['color_temp', 'rgbww'] })).toMatchObject({
+			supportsTemp: true,
+			supportsColor: true,
+			mode: 'temp'
+		});
+		expect(view({})).toMatchObject({ supportsTemp: false, supportsColor: false });
+	});
+
 	it('renders discrete active-state overrides without lying about unavailable entities', () => {
 		expect(
 			entityActiveFor('switch.desk', { state: 'off' } as any, { 'active:switch.desk': 1 })
