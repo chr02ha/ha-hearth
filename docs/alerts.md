@@ -49,7 +49,7 @@ Browsers only play sound once someone has tapped the page or pressed a key since
 
 Automations can raise alerts and open or close popups by firing a `HEARTH` event. Event alerts live in the browser's memory only. A screen only receives events fired while it is open and connected, and a reload clears event alerts. Use events for one-shot notices and rules for anything that follows a state.
 
-Home Assistant sends custom events to administrators only. A screen that connects as a regular Home Assistant user, with its own sign-in or with a regular user's stored token, receives no `HEARTH` event: no event alert, popup, page change, sleep or wake command, and no reload. Alert rules are not affected. Settings > Alerts says so on such a screen. To use events on a wall screen, store an administrator's token, and read [access](configuration.md#access) first: every browser that can load Hearth gets that token.
+Home Assistant sends custom events to administrators only. A screen that connects as a regular Home Assistant user, with its own sign-in or with a regular user's stored token, receives no `HEARTH` event: no event alert, popup, page change, sleep or wake command, and no reload. Alert rules are not affected. Settings > Alerts says so on such a screen. To use events on a wall screen, store an administrator's token, and read [access](configuration.md#access) first: every browser that can load Hearth gets that token. A screen reads the token when it loads, so reload screens that were already open; a remote reload does not reach them while they still connect as a regular user.
 
 For example, in an automation:
 
