@@ -26,7 +26,6 @@
 	let view = $derived(lightViewFor(entity, $states, $controlOverrides));
 	// tab choice is local UI state; the light's actual mode is the default
 	let tabChoice = $state<'temp' | 'color' | 'white' | null>(null);
-	let mode = $derived(tabChoice ?? view.mode);
 	let kelvinLabel = $derived(
 		`${view.kelvin}K · ${$lang(view.kelvin < 3300 ? 'hearth_warm_white' : view.kelvin < 5000 ? 'hearth_neutral_white' : 'hearth_cool_white')}`
 	);
@@ -36,6 +35,14 @@
 		Array.isArray(attributes.supported_color_modes) ? attributes.supported_color_modes : []
 	);
 	let supportsWhite = $derived(colorModes.includes('white'));
+	// the popup can be handed another light while open, so a choice only
+	// holds while the light in front of it supports that tab
+	let mode = $derived(
+		tabChoice &&
+			{ temp: view.supportsTemp, color: view.supportsColor, white: supportsWhite }[tabChoice]
+			? tabChoice
+			: view.mode
+	);
 	let effectList: string[] = $derived(
 		Array.isArray(attributes.effect_list) ? attributes.effect_list : []
 	);
