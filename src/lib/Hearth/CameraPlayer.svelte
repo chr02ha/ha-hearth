@@ -8,13 +8,30 @@
 	let {
 		entity,
 		stream = false,
-		controls = false
-	}: { entity: string; stream?: boolean; controls?: boolean } = $props();
+		controls = false,
+		fit = 'cover'
+	}: {
+		entity: string;
+		stream?: boolean;
+		controls?: boolean;
+		/** cover crops the picture to 16:9; contain takes the picture's own shape and shows all of it */
+		fit?: 'cover' | 'contain';
+	} = $props();
 	let video = $state<HTMLVideoElement>();
 	let playing = $state(false);
 	let failed = $state(false);
 	let attempt = $state(0);
 	let refreshed = $state(0);
+	let pictureSize = $state<{ entity: string; width: number; height: number }>();
+	const aspectRatio = $derived(
+		fit === 'contain' && pictureSize?.entity === entity
+			? `${pictureSize.width} / ${pictureSize.height}`
+			: undefined
+	);
+
+	function measure(width: number, height: number) {
+		if (width > 0 && height > 0) pictureSize = { entity, width, height };
+	}
 	const picture = $derived($states?.[entity]?.attributes?.entity_picture as string | undefined);
 	const poster = $derived(
 		picture ? `${picture}${picture.includes('?') ? '&' : '?'}t=${refreshed}` : undefined
@@ -47,8 +64,22 @@
 </script>
 
 <!-- video controls scrub sideways; a page swipe must not start here -->
-<div class="player" data-no-swipe>
-	{#if poster && !playing}<img src={poster} alt="" />{/if}
+<div
+	class="player"
+	class:contain={fit === 'contain'}
+	style:aspect-ratio={aspectRatio}
+	data-no-swipe
+>
+	{#if poster && !playing}
+		<img
+			src={poster}
+			alt=""
+			onload={(event) => {
+				const image = event.currentTarget as HTMLImageElement;
+				measure(image.naturalWidth, image.naturalHeight);
+			}}
+		/>
+	{/if}
 	<video
 		bind:this={video}
 		class:playing
@@ -56,6 +87,8 @@
 		autoplay
 		playsinline
 		{controls}
+		onloadedmetadata={(event) =>
+			measure(event.currentTarget.videoWidth, event.currentTarget.videoHeight)}
 		onplaying={() => (playing = true)}
 		onerror={() => {
 			playing = false;
@@ -81,6 +114,13 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+	}
+	.contain {
+		max-height: 70dvh;
+	}
+	.contain img,
+	.contain video {
+		object-fit: contain;
 	}
 	video {
 		visibility: hidden;
