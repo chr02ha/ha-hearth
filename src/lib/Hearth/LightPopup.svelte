@@ -26,7 +26,6 @@
 	let view = $derived(lightViewFor(entity, $states, $controlOverrides));
 	// tab choice is local UI state; the light's actual mode is the default
 	let tabChoice = $state<'temp' | 'color' | 'white' | null>(null);
-	let mode = $derived(tabChoice ?? view.mode);
 	let kelvinLabel = $derived(
 		`${view.kelvin}K · ${$lang(view.kelvin < 3300 ? 'hearth_warm_white' : view.kelvin < 5000 ? 'hearth_neutral_white' : 'hearth_cool_white')}`
 	);
@@ -36,6 +35,14 @@
 		Array.isArray(attributes.supported_color_modes) ? attributes.supported_color_modes : []
 	);
 	let supportsWhite = $derived(colorModes.includes('white'));
+	// the popup can be handed another light while open, so a choice only
+	// holds while the light in front of it supports that tab
+	let mode = $derived(
+		tabChoice &&
+			{ temp: view.supportsTemp, color: view.supportsColor, white: supportsWhite }[tabChoice]
+			? tabChoice
+			: view.mode
+	);
 	let effectList: string[] = $derived(
 		Array.isArray(attributes.effect_list) ? attributes.effect_list : []
 	);
@@ -94,30 +101,36 @@
 			</div>
 		{/each}
 	</div>
+{/if}
 
+{#if view.dimmable && (view.supportsTemp || view.supportsColor || supportsWhite)}
 	<div class="color-header">
 		<div class="color-label">{$lang('hearth_color')}</div>
 		<div class="tabs">
-			<div
-				class="tab pressable"
-				class:active={mode === 'temp'}
-				onclick={() => (tabChoice = 'temp')}
-				role="button"
-				tabindex="0"
-				onkeydown={(event) => activateOnKeyboard(event, () => (tabChoice = 'temp'))}
-			>
-				{$lang('color_temp')}
-			</div>
-			<div
-				class="tab pressable"
-				class:active={mode === 'color'}
-				onclick={() => (tabChoice = 'color')}
-				role="button"
-				tabindex="0"
-				onkeydown={(event) => activateOnKeyboard(event, () => (tabChoice = 'color'))}
-			>
-				{$lang('color')}
-			</div>
+			{#if view.supportsTemp}
+				<div
+					class="tab pressable"
+					class:active={mode === 'temp'}
+					onclick={() => (tabChoice = 'temp')}
+					role="button"
+					tabindex="0"
+					onkeydown={(event) => activateOnKeyboard(event, () => (tabChoice = 'temp'))}
+				>
+					{$lang('color_temp')}
+				</div>
+			{/if}
+			{#if view.supportsColor}
+				<div
+					class="tab pressable"
+					class:active={mode === 'color'}
+					onclick={() => (tabChoice = 'color')}
+					role="button"
+					tabindex="0"
+					onkeydown={(event) => activateOnKeyboard(event, () => (tabChoice = 'color'))}
+				>
+					{$lang('color')}
+				</div>
+			{/if}
 			{#if supportsWhite}
 				<div
 					class="tab pressable"
@@ -134,7 +147,7 @@
 		</div>
 	</div>
 
-	{#if mode === 'temp'}
+	{#if mode === 'temp' && view.supportsTemp}
 		<div
 			class="temp-bar"
 			use:horizontalDrag={{
@@ -149,7 +162,7 @@
 			<span class="kelvin">{kelvinLabel}</span>
 			<span>{$lang('hearth_daylight')}</span>
 		</div>
-	{:else if mode === 'color'}
+	{:else if mode === 'color' && view.supportsColor}
 		<div class="swatches">
 			{#each SWATCH_COLORS as swatch (swatch)}
 				<div

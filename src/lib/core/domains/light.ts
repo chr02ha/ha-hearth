@@ -8,11 +8,15 @@ import {
 } from '../ha/entities';
 import { clamp, markPending, service, setControlOverride, throttled } from '../ha/commands';
 
+const COLOR_MODES = ['hs', 'xy', 'rgb', 'rgbw', 'rgbww'];
+
 export interface LightView {
 	availability: EntityAvailability;
 	on: boolean;
 	/** false only when the light reports on/off as its sole color mode */
 	dimmable: boolean;
+	supportsTemp: boolean;
+	supportsColor: boolean;
 	level: number;
 	colorCss: string | null;
 	mode: 'temp' | 'color';
@@ -51,6 +55,10 @@ export function lightViewFor(
 		colorModes.every((mode) => mode === 'onoff')
 	);
 
+	const supportedModes: unknown[] = Array.isArray(colorModes) ? colorModes : [];
+	const supportsTemp = supportedModes.includes('color_temp');
+	const supportsColor = supportedModes.some((mode) => COLOR_MODES.includes(mode as string));
+
 	const rgb: [number, number, number] | undefined = attributes.rgb_color;
 	const colorMode: string | undefined = attributes.color_mode;
 	const colorCss =
@@ -73,9 +81,11 @@ export function lightViewFor(
 		availability,
 		on,
 		dimmable,
+		supportsTemp,
+		supportsColor,
 		level,
 		colorCss,
-		mode: colorCss ? 'color' : 'temp',
+		mode: supportsColor && (colorCss || !supportsTemp) ? 'color' : 'temp',
 		tempPct,
 		kelvin
 	};

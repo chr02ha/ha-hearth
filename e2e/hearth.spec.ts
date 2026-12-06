@@ -157,6 +157,11 @@ test('a long press opens the light sheet and Escape closes it', async ({ page })
 	await page.mouse.up();
 	const toggle = page.getByRole('switch', { name: 'Toggle light' });
 	await expect(toggle).toBeVisible();
+	// the desk lamp only dims, so the sheet offers no color controls
+	const sheet = page.getByRole('dialog', { name: 'Desk lamp' });
+	await expect(sheet.getByText('Brightness')).toBeVisible();
+	await expect(sheet.getByRole('button', { name: 'Temperature' })).toHaveCount(0);
+	await expect(sheet.getByRole('button', { name: 'Color', exact: true })).toHaveCount(0);
 	await page.keyboard.press('Escape');
 	await expect(toggle).toBeHidden();
 });
