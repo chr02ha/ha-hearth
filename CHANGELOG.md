@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.12.2] - 2026-12-06
+
+### Fixed
+
+- Load charts, sensor history, forecasts and the energy and calendar widgets for regular Home Assistant users ([#80](https://github.com/knowald/ha-hearth/pull/80))
+- Stop showing "Some Home Assistant data may be out of date" to regular Home Assistant users ([#80](https://github.com/knowald/ha-hearth/pull/80))
+- Close the token prompt once Home Assistant accepts a regular user's token ([#80](https://github.com/knowald/ha-hearth/pull/80))
+
+### Added
+
+- Say under Settings > Alerts when a screen is connected as a regular user and automations cannot reach it ([#80](https://github.com/knowald/ha-hearth/pull/80))
+
 ## [0.12.1] - 2026-12-06
 
 ### Fixed
@@ -365,6 +377,7 @@
 
 - Make blur work everywhere in the application
 
+[0.12.2]: https://github.com/knowald/ha-hearth/releases/tag/0.12.2
 [0.12.1]: https://github.com/knowald/ha-hearth/releases/tag/0.12.1
 [0.12.0]: https://github.com/knowald/ha-hearth/releases/tag/0.12.0
 [0.11.0]: https://github.com/knowald/ha-hearth/releases/tag/0.11.0
