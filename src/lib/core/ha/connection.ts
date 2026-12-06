@@ -54,10 +54,10 @@ export const connected = derived(health, isSocketOpen);
 /**
  * Whether HEARTH events from automations reach this connection. Home Assistant
  * only lets administrators subscribe to them, so a regular user is refused.
+ * Pending is anything not confirmed for the current socket: connecting,
+ * offline, or a subscription that failed for another reason.
  */
-export type AutomationEvents =
-	/** not confirmed for the current socket: connecting, offline, or the subscription failed */
-	'pending' | 'live' | 'refused';
+export type AutomationEvents = 'pending' | 'live' | 'refused';
 export const automationEvents = writable<AutomationEvents>('pending');
 
 /** Latest HEARTH trigger event name, for surfaces that react to remote commands. */
@@ -235,8 +235,9 @@ function openSubscriptions(conn: Connection) {
 	const generation = socketGeneration;
 	const current = () => get(connection) === conn && socketGeneration === generation;
 	const failed = (channel: string, error: unknown) => {
+		if (!current()) return;
 		console.error(`Home Assistant ${channel} subscription failed`, error);
-		if (current()) health.update((state) => (state === 'connected' ? 'degraded' : state));
+		health.update((state) => (state === 'connected' ? 'degraded' : state));
 	};
 	automationEvents.set('pending');
 

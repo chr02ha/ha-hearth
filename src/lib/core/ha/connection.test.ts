@@ -17,8 +17,10 @@ import {
 	connectionError,
 	failedAttempts,
 	health,
+	persistentNotifications,
 	startConnection,
 	stopConnection,
+	subscribeHearthEvents,
 	tokenNeeded
 } from './connection';
 
@@ -486,25 +488,33 @@ describe('authorizedFetch', () => {
 
 describe('subscriptions', () => {
 	const REFUSED = { code: 'unauthorized', message: 'Unauthorized' };
+	type Deferred = {
+		resolve: (unsubscribe: () => Promise<void>) => void;
+		reject: (error: unknown) => void;
+	};
 	type Outcome = 'ok' | typeof REFUSED | Error;
 
 	/** A socket whose subscriptions settle as told, per message type and in call order. */
 	function fakeSocket(outcomes: Record<string, Outcome[]>) {
 		const listeners: Record<string, () => void> = {};
 		const sent: string[] = [];
+		const callbacks: Record<string, ((message: unknown) => void)[]> = {};
 		const socket = {
 			close: vi.fn(),
 			addEventListener: vi.fn((name: string, listener: () => void) => {
 				listeners[name] = listener;
 			}),
-			subscribeMessage: vi.fn(async (_callback: unknown, message: { type: string }) => {
-				sent.push(message.type);
-				const outcome = outcomes[message.type]?.shift() ?? 'ok';
-				if (outcome !== 'ok') throw outcome;
-				return async () => {};
-			})
+			subscribeMessage: vi.fn(
+				async (callback: (message: unknown) => void, message: { type: string }) => {
+					sent.push(message.type);
+					(callbacks[message.type] ??= []).push(callback);
+					const outcome = outcomes[message.type]?.shift() ?? 'ok';
+					if (outcome !== 'ok') throw outcome;
+					return async () => {};
+				}
+			)
 		} as unknown as Connection;
-		return { socket, sent, fire: (name: string) => listeners[name]() };
+		return { socket, sent, callbacks, fire: (name: string) => listeners[name]() };
 	}
 
 	async function connect(outcomes: Record<string, Outcome[]>) {
@@ -604,19 +614,42 @@ describe('subscriptions', () => {
 		}
 	});
 
-	it('ignores an answer that arrives after the connection was stopped', async () => {
-		let refuse: (error: unknown) => void = () => {};
+	it.each([
+		['a refusal', (answer: Deferred) => answer.reject(REFUSED)],
+		['an acceptance', (answer: Deferred) => answer.resolve(async () => {})]
+	])('ignores %s that arrives after the connection was stopped', async (_name, answer) => {
 		const fake = fakeSocket({});
+		const answers: Record<string, Deferred> = {};
 		vi.mocked(fake.socket.subscribeMessage).mockImplementation(
-			() => new Promise((_resolve, reject) => (refuse = reject))
+			(_callback: unknown, message: { type: string }) =>
+				new Promise((resolve, reject) => (answers[message.type] = { resolve, reject }))
 		);
 		vi.mocked(createConnection).mockResolvedValue(fake.socket);
 		await authentication({ hassUrl: 'http://localhost:8123', token: 'test' });
 		stopConnection();
-		refuse(REFUSED);
+		answer(answers.subscribe_trigger);
 		await settle();
 		expect(get(automationEvents)).toBe('pending');
-		expect(get(health)).toBe('booting');
+	});
+
+	it('drops events and notifications that still arrive for an earlier socket', async () => {
+		const fake = await connect({});
+		const listener = vi.fn();
+		const unsubscribe = subscribeHearthEvents(listener);
+		const hearthEvent = { variables: { trigger: { event: { data: { action: 'wake' } } } } };
+		const notification = { type: 'current', notifications: { stale: { title: 'Stale' } } };
+		persistentNotifications.set({});
+
+		fake.fire('disconnected');
+		fake.fire('ready');
+		fake.callbacks.subscribe_trigger[0](hearthEvent);
+		fake.callbacks['persistent_notification/subscribe'][0](notification);
+		expect(listener).not.toHaveBeenCalled();
+		expect(get(persistentNotifications)).toEqual({});
+
+		fake.callbacks.subscribe_trigger[1](hearthEvent);
+		expect(listener).toHaveBeenCalledOnce();
+		unsubscribe();
 	});
 
 	it('ignores an answer from before a drop once the socket is back', async () => {

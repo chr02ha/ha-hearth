@@ -21,7 +21,8 @@ import { WebSocketServer } from 'ws';
  * POST /_test/todo_subscribe with { supported: false } answers
  * todo/item/subscribe the way a Home Assistant without it does.
  * POST /_test/user with { is_admin: false } makes auth/current_user report a
- * regular user, which Hearth then refuses settings and custom CSS saves;
+ * regular user, which Hearth then refuses settings and custom CSS saves, and
+ * refuses that user subscribe_trigger, as Home Assistant does;
  * tokens listed in its admins still belong to an administrator.
  * GET /api/ accepts any bearer token, the way Hearth's server checks one.
  * GET /api/media_player_proxy/<entity> answers with a 1x1 PNG as album art.
