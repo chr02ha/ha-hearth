@@ -1,7 +1,7 @@
 import { get, writable } from 'svelte/store';
 import { callService, type HassEntity } from 'home-assistant-js-websocket';
 import { vibrate } from '../app/haptics';
-import { connection, health } from './connection';
+import { connection, health, isSocketOpen } from './connection';
 import { entityControllable, states } from './entities';
 
 /*
@@ -174,8 +174,7 @@ function reportCommandFailure(entityId: string | null, error: unknown) {
 
 /** Whether the websocket can carry a message right now. */
 export function socketOpen(): boolean {
-	const $health = get(health);
-	return $health === 'connected' || $health === 'degraded';
+	return isSocketOpen(get(health));
 }
 
 /**

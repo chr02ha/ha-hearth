@@ -30,6 +30,8 @@ Any Home Assistant user can also store a token from the sign-in prompt. The prom
 
 Reading is open: a wall screen loads the dashboard without signing in, and gets the long-lived token stored in `configuration.yaml` with the page. Anyone who can load Hearth can read that token and save with it. Create it for a Home Assistant user made for the wall screens, not an administrator, and give that user no more than the screens need.
 
+A regular user's token has one cost: Home Assistant sends the `HEARTH` event to administrators only, so screens that connect with it get no [events from automations](alerts.md#home-assistant-events) and are not reloaded by `refresh_screens` or a save with `refresh: true`. Alert rules, and everything else on the dashboard, work the same for a regular user.
+
 With a regular user's token stored, a browser that has no Home Assistant session of its own cannot change server settings, including removing that token. To change them anyway, do one of these:
 
 - Open Hearth from the Home Assistant sidebar as an administrator.

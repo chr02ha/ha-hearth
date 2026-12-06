@@ -128,7 +128,7 @@ Hearth has no user accounts of its own. Run it on a trusted network or behind an
 
 - Without a stored token, each browser signs in through Home Assistant, and the editor saves with that session.
 - If you enter a long-lived access token in Server settings, Hearth stores it in its own `configuration.yaml` and sends it to every browser that opens Hearth. Anyone who can load Hearth can then read that token and act as its user. Use the token of a regular Home Assistant user, not an administrator.
-- Any Home Assistant user can save the dashboard, themes and images. Server settings, custom CSS and reloading every screen need an administrator.
+- Any Home Assistant user can save the dashboard, themes and images. Server settings, custom CSS and reloading every screen need an administrator, and only screens connected as one receive [events from automations](docs/alerts.md#home-assistant-events).
 - [Agents](docs/agents.md) send a long-lived token with every request.
 
 See [access](docs/configuration.md#access).

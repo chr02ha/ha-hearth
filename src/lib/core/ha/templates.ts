@@ -1,6 +1,6 @@
 import { get } from 'svelte/store';
 import type { Connection } from 'home-assistant-js-websocket';
-import { connection, health, type ConnectionHealth } from './connection';
+import { connection, health, isSocketOpen } from './connection';
 
 /*
  * Shared Home Assistant template renders: one render_template subscription
@@ -33,11 +33,6 @@ interface Shared {
 const shared = new Map<string, Shared>();
 let stopWatchingConnection: (() => void) | undefined;
 let lastConnection: Connection | undefined;
-
-// a degraded socket is open, only some other subscription failed
-function isLive(state: ConnectionHealth) {
-	return state === 'connected' || state === 'degraded';
-}
 
 // templates render to text, but Home Assistant parses results that look like
 // numbers, lists or mappings into those types before sending them
@@ -92,7 +87,7 @@ function halt(entry: Shared) {
 
 function sync() {
 	const conn = get(connection);
-	const live = Boolean(conn) && isLive(get(health));
+	const live = Boolean(conn) && isSocketOpen(get(health));
 	const replaced = conn !== lastConnection;
 	lastConnection = conn;
 	for (const [template, entry] of shared) {

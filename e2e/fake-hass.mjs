@@ -917,6 +917,18 @@ function handleMessage(socket, message) {
 			event({ forecast: forecast() });
 			return;
 		case 'subscribe_trigger':
+			// Home Assistant keeps subscribe_trigger for administrators
+			if (!(userIsAdmin || adminTokens.includes(socketTokens.get(socket)))) {
+				socket.send(
+					JSON.stringify({
+						id: message.id,
+						type: 'result',
+						success: false,
+						error: { code: 'unauthorized', message: 'Unauthorized' }
+					})
+				);
+				return;
+			}
 			if (message.trigger?.platform === 'event' && message.trigger?.event_type === 'HEARTH') {
 				if (!triggerSubscribers.has(socket)) triggerSubscribers.set(socket, new Set());
 				triggerSubscribers.get(socket).add(message.id);

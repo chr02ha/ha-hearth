@@ -252,7 +252,7 @@ const TOOLS: Tool[] = [
 	{
 		name: 'refresh_screens',
 		description:
-			'Reload every open Hearth screen so it shows the saved files. Needs an administrator token.',
+			'Reload every open Hearth screen so it shows the saved files. Needs an administrator token. Screens connected as a regular Home Assistant user do not receive it.',
 		inputSchema: { type: 'object', properties: {} },
 		admin: true,
 		run: async (_args, token) => {
