@@ -214,3 +214,31 @@ test('an alert without a tag is named by its multi-word title', async ({ page, r
 	await fire(request, { action: 'dismiss_alert', tag: 'Garage door left open' });
 	await expect(alert).toHaveCount(0);
 });
+
+test('a camera popup takes the shape of the picture and shows all of it', async ({
+	page,
+	request
+}) => {
+	await page.route('**/camera-picture.svg*', (route) =>
+		route.fulfill({
+			contentType: 'image/svg+xml',
+			body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="teal"/></svg>'
+		})
+	);
+	await request.post(`${FAKE_HASS}/_test/state`, {
+		data: { entity_id: 'camera.front', attributes: { entity_picture: '/camera-picture.svg' } }
+	});
+	await fire(request, { action: 'open_popup', entity: 'camera.front' });
+	const sheet = page.getByRole('dialog', { name: 'Front camera' });
+	await expect(sheet).toBeVisible();
+	const player = sheet.locator('.player');
+	await expect
+		.poll(async () => {
+			const box = await player.boundingBox();
+			return box ? Math.round((box.width / box.height) * 100) / 100 : 0;
+		})
+		.toBe(1.33);
+	expect(
+		await sheet.locator('.player img').evaluate((image) => getComputedStyle(image).objectFit)
+	).toBe('contain');
+});

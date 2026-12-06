@@ -5,7 +5,7 @@
 </script>
 
 <div class="frame">
-	<CameraPlayer {entity} stream controls />
+	<CameraPlayer {entity} stream controls fit="contain" />
 </div>
 
 <style>
