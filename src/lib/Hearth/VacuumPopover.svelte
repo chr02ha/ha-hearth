@@ -3,7 +3,7 @@
 	import { lang, fill } from '$lib/core/i18n';
 	import { onDestroy } from 'svelte';
 	import Ripple from '$lib/ui/actions/ripple';
-	import { states } from '$lib/core/ha/entities';
+	import { getDomain, states } from '$lib/core/ha/entities';
 	import { PRESS_RIPPLE, type VacuumModeRef } from './config';
 	import { getHearthInteractionMode } from './interaction';
 	import { callEntityService } from '$lib/core/ha/commands';
@@ -82,7 +82,7 @@
 
 	function launch(mode: VacuumModeRef, index: number) {
 		if (readonly) return;
-		callEntityService('button', 'press', mode.entity);
+		callEntityService(getDomain(mode.entity) ?? 'button', 'press', mode.entity);
 		launched = { index, mode };
 		clearTimeout(undoTimer);
 		undoTimer = setTimeout(() => (launched = null), UNDO_MS);

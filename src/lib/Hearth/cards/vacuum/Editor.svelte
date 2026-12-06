@@ -94,7 +94,7 @@
 			<EntityField
 				label={$lang('hearth_button_entity')}
 				bind:value={mode.entity}
-				domains={['button']}
+				domains={['button', 'input_button']}
 				hint={mode.entity.trim() ? undefined : $lang('hearth_empty_row_removed')}
 			/>
 			<TextField label={$lang('hearth_name_optional')} bind:value={mode.name} />
