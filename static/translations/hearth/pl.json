@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Uzbrój (wakacje)",
 	"hearth_artists": "Wykonawcy",
 	"hearth_attribute": "Atrybut",
+	"hearth_automation_events_refused": "Automatyzacje nie docierają do tego ekranu",
+	"hearth_automation_events_refused_sub": "Ekran jest połączony jako zwykły użytkownik Home Assistant. Home Assistant wysyła zdarzenia z automatyzacji tylko do administratorów, więc ich alerty, wyskakujące okna, zmiany strony, polecenia uśpienia i wybudzenia oraz przeładowania tutaj nie docierają. Reguły alertów nadal działają.",
 	"hearth_away_mode": "Tryb poza domem",
 	"hearth_background_bottom": "Tło na dole",
 	"hearth_background_image": "Obraz tła",

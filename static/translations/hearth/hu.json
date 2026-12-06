@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Élesítés vakáció módban",
 	"hearth_artists": "Előadók",
 	"hearth_attribute": "Attribútum",
+	"hearth_automation_events_refused": "Az automatizálások nem érik el ezt a képernyőt",
+	"hearth_automation_events_refused_sub": "A képernyő normál Home Assistant-felhasználóként csatlakozik. A Home Assistant az automatizálások eseményeit csak rendszergazdáknak küldi el, ezért azok riasztásai, felugró ablakai, oldalváltásai, alvó és ébresztő parancsai és újratöltései nem érkeznek meg ide. A riasztási szabályok továbbra is működnek.",
 	"hearth_away_mode": "Távoli mód",
 	"hearth_background_bottom": "Háttér alul",
 	"hearth_background_image": "Háttérkép",

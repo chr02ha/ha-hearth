@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Tatil modunda kur",
 	"hearth_artists": "Sanatçılar",
 	"hearth_attribute": "Nitelik",
+	"hearth_automation_events_refused": "Otomasyonlar bu ekrana ulaşamıyor",
+	"hearth_automation_events_refused_sub": "Ekran normal bir Home Assistant kullanıcısı olarak bağlı. Home Assistant otomasyonlardan gelen olayları yalnızca yöneticilere gönderir, bu yüzden onların uyarıları, açılır pencereleri, sayfa değişiklikleri, uyku ve uyandırma komutları ve yeniden yüklemeleri buraya ulaşmaz. Uyarı kuralları çalışmaya devam eder.",
 	"hearth_away_mode": "Dışarıda modu",
 	"hearth_background_bottom": "Arka plan alt",
 	"hearth_background_image": "Arka plan resmi",

@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "เปิดระบบช่วงพักร้อน",
 	"hearth_artists": "ศิลปิน",
 	"hearth_attribute": "แอตทริบิวต์",
+	"hearth_automation_events_refused": "ระบบอัตโนมัติเข้าถึงหน้าจอนี้ไม่ได้",
+	"hearth_automation_events_refused_sub": "หน้าจอนี้เชื่อมต่อในฐานะผู้ใช้ทั่วไปของ Home Assistant โดย Home Assistant จะส่งเหตุการณ์จากระบบอัตโนมัติให้ผู้ดูแลระบบเท่านั้น การแจ้งเตือน ป๊อปอัป การเปลี่ยนหน้า คำสั่งพักและปลุกหน้าจอ และการโหลดซ้ำจากระบบอัตโนมัติจึงมาไม่ถึงที่นี่ กฎการแจ้งเตือนยังคงทำงานอยู่",
 	"hearth_away_mode": "โหมดไม่อยู่บ้าน",
 	"hearth_background_bottom": "พื้นหลังด้านล่าง",
 	"hearth_background_image": "รูปพื้นหลัง",

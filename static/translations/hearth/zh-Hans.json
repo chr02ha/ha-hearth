@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "度假布防",
 	"hearth_artists": "艺人",
 	"hearth_attribute": "属性",
+	"hearth_automation_events_refused": "自动化无法到达此屏幕",
+	"hearth_automation_events_refused_sub": "此屏幕以普通 Home Assistant 用户身份连接。Home Assistant 只向管理员发送来自自动化的事件，因此自动化的警报、弹窗、页面切换、休眠和唤醒命令以及重新加载都不会到达这里。警报规则仍然有效。",
 	"hearth_away_mode": "离家模式",
 	"hearth_background_bottom": "背景底部",
 	"hearth_background_image": "背景图片",

@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "چھٹی کے لیے آرم کریں",
 	"hearth_artists": "فنکار",
 	"hearth_attribute": "خصوصیت",
+	"hearth_automation_events_refused": "آٹومیشنز اس اسکرین تک نہیں پہنچ سکتیں",
+	"hearth_automation_events_refused_sub": "یہ ایک عام Home Assistant صارف کے طور پر منسلک ہے۔ Home Assistant آٹومیشنز کے ایونٹس صرف منتظمین کو بھیجتا ہے، اس لیے ان کے الرٹس، پاپ اپس، صفحے کی تبدیلیاں، سلیپ اور ویک کمانڈز اور ری لوڈز یہاں نہیں پہنچتے۔ الرٹ کے اصول اب بھی کام کرتے ہیں۔",
 	"hearth_away_mode": "غیر موجودگی موڈ",
 	"hearth_background_bottom": "پس منظر نیچے",
 	"hearth_background_image": "پس منظر کی تصویر",

@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Aktivieren, Urlaub",
 	"hearth_artists": "Künstler",
 	"hearth_attribute": "Attribut",
+	"hearth_automation_events_refused": "Automatisierungen erreichen diesen Bildschirm nicht",
+	"hearth_automation_events_refused_sub": "Er ist als normaler Home Assistant-Benutzer verbunden. Home Assistant sendet Ereignisse aus Automatisierungen nur an Administratoren, daher kommen deren Warnungen, Popups, Seitenwechsel, Schlaf- und Weckbefehle und Neuladen hier nicht an. Warnregeln funktionieren weiterhin.",
 	"hearth_away_mode": "Abwesend-Modus",
 	"hearth_background_bottom": "Hintergrund unten",
 	"hearth_background_image": "Hintergrundbild",

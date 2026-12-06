@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "휴가 경보 설정",
 	"hearth_artists": "아티스트",
 	"hearth_attribute": "속성",
+	"hearth_automation_events_refused": "자동화가 이 화면에 도달할 수 없습니다",
+	"hearth_automation_events_refused_sub": "이 화면은 일반 Home Assistant 사용자로 연결되어 있습니다. Home Assistant는 자동화 이벤트를 관리자에게만 보내므로 자동화의 알림, 팝업, 페이지 전환, 절전 및 깨우기 명령, 새로 고침이 여기에 도착하지 않습니다. 알림 규칙은 계속 작동합니다.",
 	"hearth_away_mode": "외출 모드",
 	"hearth_background_bottom": "배경 아래쪽",
 	"hearth_background_image": "배경 이미지",

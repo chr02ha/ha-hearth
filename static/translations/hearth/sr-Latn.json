@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Aktiviraj (odmor)",
 	"hearth_artists": "Izvođači",
 	"hearth_attribute": "Atribut",
+	"hearth_automation_events_refused": "Automatizacije ne mogu da dođu do ovog ekrana",
+	"hearth_automation_events_refused_sub": "Ekran je povezan kao običan korisnik Home Assistant-a. Home Assistant šalje događaje iz automatizacija samo administratorima, pa njihova upozorenja, iskačući prozori, promene stranice, komande za spavanje i buđenje i ponovna učitavanja ne stižu ovde. Pravila upozorenja i dalje rade.",
 	"hearth_away_mode": "Režim odsutnosti",
 	"hearth_background_bottom": "Pozadina dole",
 	"hearth_background_image": "Pozadinska slika",

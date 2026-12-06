@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Vakanz scharf stellen",
 	"hearth_artists": "Kënschtler",
 	"hearth_attribute": "Attribut",
+	"hearth_automation_events_refused": "Automatiséierunge kënnen dëse Bildschierm net erreechen",
+	"hearth_automation_events_refused_sub": "E ass als normale Home Assistant-Benotzer verbonnen. Home Assistant schéckt Evenementer aus Automatiséierungen nëmmen un Administrateuren, dofir kommen hir Warnungen, Popups, Säitewiessel, Schlof- an Erwächbefeeler an d'Neiluede hei net un. Warnreegele funktionéiere weiderhin.",
 	"hearth_away_mode": "Ofwiesenheetsmodus",
 	"hearth_background_bottom": "Hannergrond ënnen",
 	"hearth_background_image": "Hannergrondbild",

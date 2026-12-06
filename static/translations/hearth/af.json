@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Aktiveer vakansie",
 	"hearth_artists": "Kunstenaars",
 	"hearth_attribute": "Kenmerk",
+	"hearth_automation_events_refused": "Outomatiserings kan nie hierdie skerm bereik nie",
+	"hearth_automation_events_refused_sub": "Dit is as 'n gewone Home Assistant-gebruiker gekoppel. Home Assistant stuur gebeurtenisse van outomatiserings net na administrateurs, dus kom hul waarskuwings, opspringvensters, bladsyveranderings, slaap- en wakkermaakopdragte en herlaaie nie hier aan nie. Waarskuwingsreëls werk steeds.",
 	"hearth_away_mode": "Wegmodus",
 	"hearth_background_bottom": "Agtergrond onder",
 	"hearth_background_image": "Agtergrondbeeld",

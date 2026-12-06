@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "छुट्टी के लिए आर्म करें",
 	"hearth_artists": "कलाकार",
 	"hearth_attribute": "एट्रिब्यूट",
+	"hearth_automation_events_refused": "ऑटोमेशन इस स्क्रीन तक नहीं पहुँच सकते",
+	"hearth_automation_events_refused_sub": "यह एक सामान्य Home Assistant उपयोगकर्ता के रूप में जुड़ी है। Home Assistant ऑटोमेशन के इवेंट केवल व्यवस्थापकों को भेजता है, इसलिए उनके अलर्ट, पॉपअप, पेज बदलाव, स्लीप और वेक कमांड और रीलोड यहाँ नहीं पहुँचते। अलर्ट नियम अब भी काम करते हैं।",
 	"hearth_away_mode": "अनुपस्थिति मोड",
 	"hearth_background_bottom": "पृष्ठभूमि नीचे",
 	"hearth_background_image": "पृष्ठभूमि छवि",

@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Aktifkan untuk liburan",
 	"hearth_artists": "Artis",
 	"hearth_attribute": "Atribut",
+	"hearth_automation_events_refused": "Otomatisasi tidak dapat menjangkau layar ini",
+	"hearth_automation_events_refused_sub": "Layar ini terhubung sebagai pengguna biasa Home Assistant. Home Assistant mengirim peristiwa dari otomatisasi hanya kepada administrator, sehingga peringatan, popup, pergantian halaman, perintah tidur dan bangun, serta muat ulang darinya tidak sampai ke sini. Aturan peringatan tetap berfungsi.",
 	"hearth_away_mode": "Mode keluar rumah",
 	"hearth_background_bottom": "Latar bawah",
 	"hearth_background_image": "Gambar latar",

@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Aktiver ferie",
 	"hearth_artists": "Artister",
 	"hearth_attribute": "Attributt",
+	"hearth_automation_events_refused": "Automatiseringer kan ikke nå denne skjermen",
+	"hearth_automation_events_refused_sub": "Den er tilkoblet som en vanlig Home Assistant-bruker. Home Assistant sender hendelser fra automatiseringer bare til administratorer, så varslene, popup-vinduene, sidebyttene, hvile- og vekkekommandoene og innlastingene deres kommer ikke frem hit. Varselregler virker fortsatt.",
 	"hearth_away_mode": "Bortemodus",
 	"hearth_background_bottom": "Bakgrunn nederst",
 	"hearth_background_image": "Bakgrunnsbilde",

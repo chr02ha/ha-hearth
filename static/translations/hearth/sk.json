@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Zabezpečiť na dovolenku",
 	"hearth_artists": "Interpreti",
 	"hearth_attribute": "Atribút",
+	"hearth_automation_events_refused": "Automatizácie na túto obrazovku nedosiahnu",
+	"hearth_automation_events_refused_sub": "Obrazovka je pripojená ako bežný používateľ Home Assistant. Home Assistant posiela udalosti z automatizácií iba správcom, takže ich upozornenia, vyskakovacie okná, zmeny stránky, príkazy na uspatie a prebudenie a opätovné načítania sem neprídu. Pravidlá upozornení fungujú ďalej.",
 	"hearth_away_mode": "Režim neprítomnosti",
 	"hearth_background_bottom": "Pozadie dole",
 	"hearth_background_image": "Obrázok pozadia",

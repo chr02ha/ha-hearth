@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Arm vacation",
 	"hearth_artists": "Artists",
 	"hearth_attribute": "Attribute",
+	"hearth_automation_events_refused": "Automations cannot reach this screen",
+	"hearth_automation_events_refused_sub": "It is connected as a regular Home Assistant user. Home Assistant sends events from automations to administrators only, so their alerts, popups, page changes, sleep and wake commands and reloads do not arrive here. Alert rules still work.",
 	"hearth_away_mode": "Away mode",
 	"hearth_background_bottom": "Background bottom",
 	"hearth_background_image": "Background image",

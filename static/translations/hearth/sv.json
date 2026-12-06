@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Larma semester",
 	"hearth_artists": "Artister",
 	"hearth_attribute": "Attribut",
+	"hearth_automation_events_refused": "Automationer kan inte nå den här skärmen",
+	"hearth_automation_events_refused_sub": "Den är ansluten som en vanlig Home Assistant-användare. Home Assistant skickar händelser från automationer bara till administratörer, så deras larm, popupfönster, sidbyten, vilo- och väckningskommandon och omladdningar kommer inte fram hit. Larmregler fungerar fortfarande.",
 	"hearth_away_mode": "Bortaläge",
 	"hearth_background_bottom": "Bakgrund nederst",
 	"hearth_background_image": "Bakgrundsbild",

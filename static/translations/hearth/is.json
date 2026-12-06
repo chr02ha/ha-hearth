@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Á verði í fríi",
 	"hearth_artists": "Flytjendur",
 	"hearth_attribute": "Eiginleiki",
+	"hearth_automation_events_refused": "Sjálfvirkni nær ekki til þessa skjás",
+	"hearth_automation_events_refused_sub": "Hann er tengdur sem venjulegur Home Assistant-notandi. Home Assistant sendir atburði frá sjálfvirkni aðeins til stjórnenda, þannig að viðvaranir hennar, sprettigluggar, síðuskipti, svefn- og vakningarskipanir og endurhleðslur berast ekki hingað. Viðvörunarreglur virka áfram.",
 	"hearth_away_mode": "Fjarverustilling",
 	"hearth_background_bottom": "Bakgrunnur neðst",
 	"hearth_background_image": "Bakgrunnsmynd",

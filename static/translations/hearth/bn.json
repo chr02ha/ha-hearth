@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "ছুটির জন্য আর্ম করুন",
 	"hearth_artists": "শিল্পী",
 	"hearth_attribute": "অ্যাট্রিবিউট",
+	"hearth_automation_events_refused": "অটোমেশন এই স্ক্রিনে পৌঁছাতে পারে না",
+	"hearth_automation_events_refused_sub": "এটি একজন সাধারণ Home Assistant ব্যবহারকারী হিসেবে সংযুক্ত। Home Assistant অটোমেশনের ইভেন্ট শুধু প্রশাসকদের কাছে পাঠায়, তাই সেগুলোর সতর্কতা, পপআপ, পৃষ্ঠা পরিবর্তন, স্লিপ ও জাগানোর কমান্ড এবং রিলোড এখানে পৌঁছায় না। সতর্কতার নিয়মগুলো এখনও কাজ করে।",
 	"hearth_away_mode": "অনুপস্থিত মোড",
 	"hearth_background_bottom": "পটভূমি নিচে",
 	"hearth_background_image": "পটভূমির ছবি",

@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Armáil don saoire",
 	"hearth_artists": "Ealaíontóirí",
 	"hearth_attribute": "Aitreabúid",
+	"hearth_automation_events_refused": "Ní féidir le huathoibrithe an scáileán seo a bhaint amach",
+	"hearth_automation_events_refused_sub": "Tá sé ceangailte mar ghnáthúsáideoir Home Assistant. Ní sheolann Home Assistant imeachtaí ó uathoibrithe ach chuig riarthóirí, mar sin ní shroicheann a bhfoláirimh, a bpreabfhuinneoga, a n-athruithe leathanaigh, a n-orduithe codlata agus dúisithe ná a n-athlódálacha an áit seo. Oibríonn rialacha foláirimh fós.",
 	"hearth_away_mode": "Mód as baile",
 	"hearth_background_bottom": "Cúlra thíos",
 	"hearth_background_image": "Íomhá chúlra",

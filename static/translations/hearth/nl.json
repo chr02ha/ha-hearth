@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Inschakelen vakantie",
 	"hearth_artists": "Artiesten",
 	"hearth_attribute": "Attribuut",
+	"hearth_automation_events_refused": "Automatiseringen kunnen dit scherm niet bereiken",
+	"hearth_automation_events_refused_sub": "Het is verbonden als een gewone Home Assistant-gebruiker. Home Assistant stuurt gebeurtenissen van automatiseringen alleen naar beheerders, dus hun meldingen, pop-ups, paginawissels, slaap- en wekopdrachten en herlaadacties komen hier niet aan. Meldingsregels werken nog steeds.",
 	"hearth_away_mode": "Afwezigheidsmodus",
 	"hearth_background_bottom": "Achtergrond onder",
 	"hearth_background_image": "Achtergrondafbeelding",

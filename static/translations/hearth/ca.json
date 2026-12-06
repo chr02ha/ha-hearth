@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Activa, mode vacances",
 	"hearth_artists": "Artistes",
 	"hearth_attribute": "Atribut",
+	"hearth_automation_events_refused": "Les automatitzacions no poden arribar a aquesta pantalla",
+	"hearth_automation_events_refused_sub": "Està connectada com a usuari normal de Home Assistant. Home Assistant envia els esdeveniments de les automatitzacions només als administradors, de manera que les seves alertes, finestres emergents, canvis de pàgina, ordres de repòs i d'activació i recàrregues no arriben aquí. Les regles d'alerta continuen funcionant.",
 	"hearth_away_mode": "Mode fora",
 	"hearth_background_bottom": "Fons inferior",
 	"hearth_background_image": "Imatge de fons",

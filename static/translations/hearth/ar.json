@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "تفعيل وضع العطلة",
 	"hearth_artists": "الفنانون",
 	"hearth_attribute": "السمة",
+	"hearth_automation_events_refused": "لا يمكن للأتمتة الوصول إلى هذه الشاشة",
+	"hearth_automation_events_refused_sub": "الشاشة متصلة كمستخدم عادي في Home Assistant. يرسل Home Assistant أحداث الأتمتة إلى المسؤولين فقط، لذلك لا تصل إلى هنا تنبيهاتها ونوافذها المنبثقة وتغييرات الصفحة وأوامر السكون والإيقاظ وإعادة التحميل. قواعد التنبيه ما زالت تعمل.",
 	"hearth_away_mode": "وضع الغياب",
 	"hearth_background_bottom": "أسفل الخلفية",
 	"hearth_background_image": "صورة الخلفية",

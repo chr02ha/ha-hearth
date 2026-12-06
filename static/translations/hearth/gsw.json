@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Scharf schaute (Ferie)",
 	"hearth_artists": "Künstler",
 	"hearth_attribute": "Merkmal",
+	"hearth_automation_events_refused": "Automatisierige erreiched dä Bildschirm nöd",
+	"hearth_automation_events_refused_sub": "Er isch als normale Home Assistant-Benutzer verbunde. Home Assistant schickt Ereigniss us Automatisierige nur a Administratore, drum chömed ihri Warnige, Popups, Siitewächsel, Schlaf- und Weckbefähl und s Neulade da nöd aa. Warnregle funktioniered wiiterhin.",
 	"hearth_away_mode": "Abwäseheitsmodus",
 	"hearth_background_bottom": "Hintergrund unde",
 	"hearth_background_image": "Hintergrundbiud",

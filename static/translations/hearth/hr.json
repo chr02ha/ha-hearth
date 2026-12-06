@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Aktiviraj (godišnji odmor)",
 	"hearth_artists": "Izvođači",
 	"hearth_attribute": "Atribut",
+	"hearth_automation_events_refused": "Automatizacije ne mogu doći do ovog zaslona",
+	"hearth_automation_events_refused_sub": "Zaslon je povezan kao običan korisnik Home Assistanta. Home Assistant šalje događaje iz automatizacija samo administratorima, pa njihova upozorenja, skočni prozori, promjene stranice, naredbe za spavanje i buđenje te ponovna učitavanja ne stižu ovamo. Pravila upozorenja i dalje rade.",
 	"hearth_away_mode": "Način odsutnosti",
 	"hearth_background_bottom": "Pozadina dolje",
 	"hearth_background_image": "Pozadinska slika",

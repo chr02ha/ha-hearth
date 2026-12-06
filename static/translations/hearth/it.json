@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Attiva vacanza",
 	"hearth_artists": "Artisti",
 	"hearth_attribute": "Attributo",
+	"hearth_automation_events_refused": "Le automazioni non possono raggiungere questo schermo",
+	"hearth_automation_events_refused_sub": "È connesso come utente normale di Home Assistant. Home Assistant invia gli eventi delle automazioni solo agli amministratori, quindi i loro avvisi, popup, cambi di pagina, comandi di sospensione e riattivazione e ricaricamenti non arrivano qui. Le regole di avviso continuano a funzionare.",
 	"hearth_away_mode": "Modalità fuori casa",
 	"hearth_background_bottom": "Sfondo in basso",
 	"hearth_background_image": "Immagine di sfondo",

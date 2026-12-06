@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Activer (vacances)",
 	"hearth_artists": "Artistes",
 	"hearth_attribute": "Attribut",
+	"hearth_automation_events_refused": "Les automatisations ne peuvent pas atteindre cet écran",
+	"hearth_automation_events_refused_sub": "Il est connecté en tant qu'utilisateur ordinaire de Home Assistant. Home Assistant n'envoie les événements des automatisations qu'aux administrateurs : leurs alertes, fenêtres contextuelles, changements de page, commandes de veille et de réveil et rechargements n'arrivent donc pas ici. Les règles d'alerte fonctionnent toujours.",
 	"hearth_away_mode": "Mode absent",
 	"hearth_background_bottom": "Arrière-plan bas",
 	"hearth_background_image": "Image d'arrière-plan",

@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Armatu oporretan",
 	"hearth_artists": "Artistak",
 	"hearth_attribute": "Atributua",
+	"hearth_automation_events_refused": "Automatizazioak ezin dira pantaila honetara iritsi",
+	"hearth_automation_events_refused_sub": "Home Assistant-eko erabiltzaile arrunt gisa dago konektatuta. Home Assistant-ek administratzaileei bakarrik bidaltzen dizkie automatizazioen gertaerak, beraz haien alertak, leiho gainerakorrak, orri-aldaketak, lo egiteko eta esnatzeko aginduak eta birkargatzeak ez dira hona iristen. Alerta-arauek funtzionatzen jarraitzen dute.",
 	"hearth_away_mode": "Kanpoan modua",
 	"hearth_background_bottom": "Atzeko planoaren behea",
 	"hearth_background_image": "Atzeko planoko irudia",

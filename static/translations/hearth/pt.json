@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Armar férias",
 	"hearth_artists": "Artistas",
 	"hearth_attribute": "Atributo",
+	"hearth_automation_events_refused": "As automatizações não conseguem chegar a este ecrã",
+	"hearth_automation_events_refused_sub": "Está ligado como um utilizador normal do Home Assistant. O Home Assistant envia eventos de automatizações apenas a administradores, pelo que os seus alertas, janelas pop-up, mudanças de página, comandos de suspensão e ativação e recarregamentos não chegam aqui. As regras de alerta continuam a funcionar.",
 	"hearth_away_mode": "Modo ausente",
 	"hearth_background_bottom": "Fundo inferior",
 	"hearth_background_image": "Imagem de fundo",

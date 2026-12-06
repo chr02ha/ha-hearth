@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Fakânsje ynskeakelje",
 	"hearth_artists": "Artysten",
 	"hearth_attribute": "Attribút",
+	"hearth_automation_events_refused": "Automatisearringen kinne dit skerm net berikke",
+	"hearth_automation_events_refused_sub": "It is ferbûn as in gewoane Home Assistant-brûker. Home Assistant stjoert barrens fan automatisearringen allinnich nei behearders, dus harren warskôgingen, pop-ups, sidewikselingen, sliep- en wekkommando's en opnij laden komme hjir net oan. Warskôgingsregels wurkje noch altyd.",
 	"hearth_away_mode": "Ofwêzigensmodus",
 	"hearth_background_bottom": "Eftergrûn ûnder",
 	"hearth_background_image": "Eftergrûnôfbylding",

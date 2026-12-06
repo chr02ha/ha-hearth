@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "فعال‌سازی - تعطیلات",
 	"hearth_artists": "هنرمندان",
 	"hearth_attribute": "ویژگی",
+	"hearth_automation_events_refused": "خودکارسازی‌ها به این صفحه‌نمایش نمی‌رسند",
+	"hearth_automation_events_refused_sub": "این صفحه به‌عنوان کاربر عادی Home Assistant متصل است. Home Assistant رویدادهای خودکارسازی‌ها را فقط برای مدیران می‌فرستد، بنابراین هشدارها، پنجره‌های بازشو، تغییر صفحه، فرمان‌های خواب و بیداری و بارگذاری‌های مجدد آن‌ها به اینجا نمی‌رسد. قوانین هشدار همچنان کار می‌کنند.",
 	"hearth_away_mode": "حالت بیرون از خانه",
 	"hearth_background_bottom": "پس‌زمینه پایین",
 	"hearth_background_image": "تصویر پس‌زمینه",

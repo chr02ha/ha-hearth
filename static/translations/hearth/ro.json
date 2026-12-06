@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Armează vacanță",
 	"hearth_artists": "Artiști",
 	"hearth_attribute": "Atribut",
+	"hearth_automation_events_refused": "Automatizările nu pot ajunge la acest ecran",
+	"hearth_automation_events_refused_sub": "Este conectat ca utilizator obișnuit Home Assistant. Home Assistant trimite evenimentele din automatizări doar administratorilor, așa că alertele, ferestrele pop-up, schimbările de pagină, comenzile de repaus și de trezire și reîncărcările lor nu ajung aici. Regulile de alertă funcționează în continuare.",
 	"hearth_away_mode": "Mod plecat",
 	"hearth_background_bottom": "Fundal jos",
 	"hearth_background_image": "Imagine de fundal",

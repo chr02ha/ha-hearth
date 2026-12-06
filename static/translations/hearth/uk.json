@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Охорона (відпустка)",
 	"hearth_artists": "Виконавці",
 	"hearth_attribute": "Атрибут",
+	"hearth_automation_events_refused": "Автоматизації не можуть досягти цього екрана",
+	"hearth_automation_events_refused_sub": "Екран підключено як звичайного користувача Home Assistant. Home Assistant надсилає події автоматизацій лише адміністраторам, тому їхні сповіщення, спливаючі вікна, зміни сторінок, команди сну та пробудження і перезавантаження сюди не надходять. Правила сповіщень працюють і далі.",
 	"hearth_away_mode": "Режим \"не вдома\"",
 	"hearth_background_bottom": "Фон унизу",
 	"hearth_background_image": "Фонове зображення",

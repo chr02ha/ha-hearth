@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Vklopi (počitnice)",
 	"hearth_artists": "Izvajalci",
 	"hearth_attribute": "Atribut",
+	"hearth_automation_events_refused": "Avtomatizacije ne morejo doseči tega zaslona",
+	"hearth_automation_events_refused_sub": "Zaslon je povezan kot običajen uporabnik Home Assistant. Home Assistant pošilja dogodke iz avtomatizacij samo skrbnikom, zato njihova opozorila, pojavna okna, menjave strani, ukazi za spanje in bujenje ter ponovna nalaganja ne prispejo sem. Pravila opozoril še naprej delujejo.",
 	"hearth_away_mode": "Način odsotnosti",
 	"hearth_background_bottom": "Ozadje spodaj",
 	"hearth_background_image": "Slika ozadja",

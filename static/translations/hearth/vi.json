@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Bật chế độ kỳ nghỉ",
 	"hearth_artists": "Nghệ sĩ",
 	"hearth_attribute": "Thuộc tính",
+	"hearth_automation_events_refused": "Tự động hóa không thể tiếp cận màn hình này",
+	"hearth_automation_events_refused_sub": "Màn hình được kết nối với tư cách người dùng thường của Home Assistant. Home Assistant chỉ gửi sự kiện từ tự động hóa cho quản trị viên, nên các cảnh báo, cửa sổ bật lên, chuyển trang, lệnh ngủ và đánh thức cùng các lần tải lại của chúng không đến được đây. Quy tắc cảnh báo vẫn hoạt động.",
 	"hearth_away_mode": "Chế độ vắng nhà",
 	"hearth_background_bottom": "Nền phía dưới",
 	"hearth_background_image": "Ảnh nền",

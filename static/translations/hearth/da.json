@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Tilkobl ferie",
 	"hearth_artists": "Kunstnere",
 	"hearth_attribute": "Egenskab",
+	"hearth_automation_events_refused": "Automatiseringer kan ikke nå denne skærm",
+	"hearth_automation_events_refused_sub": "Den er forbundet som en almindelig Home Assistant-bruger. Home Assistant sender kun hændelser fra automatiseringer til administratorer, så deres advarsler, popups, sideskift, dvale- og vækkekommandoer og genindlæsninger når ikke frem hertil. Advarselsregler virker stadig.",
 	"hearth_away_mode": "Ude-tilstand",
 	"hearth_background_bottom": "Baggrund nederst",
 	"hearth_background_image": "Baggrundsbillede",

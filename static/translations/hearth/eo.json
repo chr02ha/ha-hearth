@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Armi ferie",
 	"hearth_artists": "Artistoj",
 	"hearth_attribute": "Atributo",
+	"hearth_automation_events_refused": "Aŭtomatigoj ne povas atingi ĉi tiun ekranon",
+	"hearth_automation_events_refused_sub": "Ĝi estas konektita kiel ordinara uzanto de Home Assistant. Home Assistant sendas eventojn de aŭtomatigoj nur al administrantoj, do iliaj atentigoj, ŝprucfenestroj, paĝoŝanĝoj, dormigaj kaj vekaj komandoj kaj reŝargoj ne alvenas ĉi tien. Atentigaj reguloj plu funkcias.",
 	"hearth_away_mode": "For-reĝimo",
 	"hearth_background_bottom": "Fono malsupre",
 	"hearth_background_image": "Fona bildo",

@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "సెలవు ఆర్మ్ చేయండి",
 	"hearth_artists": "కళాకారులు",
 	"hearth_attribute": "లక్షణం",
+	"hearth_automation_events_refused": "ఆటోమేషన్లు ఈ స్క్రీన్‌ను చేరుకోలేవు",
+	"hearth_automation_events_refused_sub": "ఇది సాధారణ Home Assistant వినియోగదారుగా కనెక్ట్ అయి ఉంది. Home Assistant ఆటోమేషన్ల ఈవెంట్‌లను నిర్వాహకులకు మాత్రమే పంపుతుంది, కాబట్టి వాటి హెచ్చరికలు, పాప్‌అప్‌లు, పేజీ మార్పులు, స్లీప్ మరియు వేక్ ఆదేశాలు, రీలోడ్‌లు ఇక్కడికి చేరవు. హెచ్చరిక నియమాలు ఇప్పటికీ పనిచేస్తాయి.",
 	"hearth_away_mode": "దూరంగా ఉన్న మోడ్",
 	"hearth_background_bottom": "నేపథ్యం దిగువ",
 	"hearth_background_image": "నేపథ్య చిత్రం",

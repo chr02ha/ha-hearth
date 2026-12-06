@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Valvesta puhkus",
 	"hearth_artists": "Esitajad",
 	"hearth_attribute": "Atribuut",
+	"hearth_automation_events_refused": "Automatiseeringud ei jõua selle ekraanini",
+	"hearth_automation_events_refused_sub": "See on ühendatud Home Assistanti tavakasutajana. Home Assistant saadab automatiseeringute sündmusi ainult administraatoritele, seega nende hoiatused, hüpikaknad, lehevahetused, une- ja äratuskäsud ning uuestilaadimised siia ei jõua. Hoiatusreeglid töötavad endiselt.",
 	"hearth_away_mode": "Eemaloleku režiim",
 	"hearth_background_bottom": "Taust all",
 	"hearth_background_image": "Taustapilt",

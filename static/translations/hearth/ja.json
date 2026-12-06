@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "警戒 (バケーション)",
 	"hearth_artists": "アーティスト",
 	"hearth_attribute": "属性",
+	"hearth_automation_events_refused": "オートメーションはこの画面に届きません",
+	"hearth_automation_events_refused_sub": "この画面は Home Assistant の一般ユーザーとして接続されています。Home Assistant はオートメーションからのイベントを管理者にのみ送信するため、アラート、ポップアップ、ページの切り替え、スリープと復帰のコマンド、再読み込みはここに届きません。アラートルールは引き続き機能します。",
 	"hearth_away_mode": "外出モード",
 	"hearth_background_bottom": "背景 (下)",
 	"hearth_background_image": "背景画像",

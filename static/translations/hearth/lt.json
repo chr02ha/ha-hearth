@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Apsaugoti atostogoms",
 	"hearth_artists": "Atlikėjai",
 	"hearth_attribute": "Atributas",
+	"hearth_automation_events_refused": "Automatizacijos negali pasiekti šio ekrano",
+	"hearth_automation_events_refused_sub": "Ekranas prijungtas kaip įprastas Home Assistant naudotojas. Home Assistant automatizacijų įvykius siunčia tik administratoriams, todėl jų įspėjimai, iškylantieji langai, puslapių keitimai, miego ir pažadinimo komandos bei įkėlimai iš naujo čia nepasiekia. Įspėjimų taisyklės veikia toliau.",
 	"hearth_away_mode": "Išvykimo režimas",
 	"hearth_background_bottom": "Fonas apačioje",
 	"hearth_background_image": "Fono paveikslėlis",

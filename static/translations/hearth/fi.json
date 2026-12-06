@@ -108,6 +108,8 @@
 	"hearth_arm_vacation": "Viritä (loma)",
 	"hearth_artists": "Esittäjät",
 	"hearth_attribute": "Attribuutti",
+	"hearth_automation_events_refused": "Automaatiot eivät tavoita tätä näyttöä",
+	"hearth_automation_events_refused_sub": "Se on yhdistetty tavallisena Home Assistant -käyttäjänä. Home Assistant lähettää automaatioiden tapahtumat vain ylläpitäjille, joten niiden hälytykset, ponnahdusikkunat, sivunvaihdot, lepo- ja herätyskomennot sekä uudelleenlataukset eivät saavu tänne. Hälytyssäännöt toimivat edelleen.",
 	"hearth_away_mode": "Poissa-tila",
 	"hearth_background_bottom": "Tausta alhaalla",
 	"hearth_background_image": "Taustakuva",
