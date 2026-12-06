@@ -85,4 +85,4 @@ When editing `hearth.yaml` by hand:
 - Give every page, card, stack, widget and alert rule an `id` that is unique among its kind.
 - A file that does not parse or does not validate locks the editor and shows the error on every screen until it is fixed. Check it with `validate_dashboard` or `/_api/agent/validate` first.
 
-Open screens show a change after a reload. Fire the `HEARTH` event with `event: refresh` (see [alerts](alerts.md#home-assistant-events)), or call `refresh_screens`.
+Open screens show a change after a reload. Fire the `HEARTH` event with `event: refresh` (see [alerts](alerts.md#home-assistant-events)), or call `refresh_screens`. Either way, only screens connected as a Home Assistant administrator reload; see [access](configuration.md#access).

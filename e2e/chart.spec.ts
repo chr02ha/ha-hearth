@@ -94,7 +94,10 @@ test.beforeEach(async ({ request }) => {
 	await request.post(`${FAKE_HASS}/_test/reset`);
 });
 
-test.afterEach(() => writeFileSync(HEARTH_FILE, HEARTH_FIXTURE));
+test.afterEach(async ({ request }) => {
+	writeFileSync(HEARTH_FILE, HEARTH_FIXTURE);
+	await request.post(`${FAKE_HASS}/_test/user`, { data: { is_admin: true } });
+});
 
 test('draws a line per entity and opens an entity from its chip', async ({ page }) => {
 	await page.goto('/');
@@ -111,6 +114,16 @@ test('draws a line per entity and opens an entity from its chip', async ({ page 
 	await expect(humidity.locator('.dot')).toHaveAttribute('style', /--h-good/);
 	await humidity.click();
 	await expect(page.getByRole('dialog', { name: 'Humidity' })).toBeVisible();
+});
+
+test('a regular Home Assistant user gets the chart too', async ({ page, request }) => {
+	await request.post(`${FAKE_HASS}/_test/user`, { data: { is_admin: false } });
+	await page.goto('/');
+	const card = climate(page);
+	await expect(card.locator('path.line')).toHaveCount(2);
+	// the toast waits two seconds before it shows, so its absence only counts after that
+	await page.waitForTimeout(2500);
+	await expect(page.getByText('Some Home Assistant data may be out of date')).toHaveCount(0);
 });
 
 test('a click on the plot shows that time in the chips and stays when the mouse leaves', async ({

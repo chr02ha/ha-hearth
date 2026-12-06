@@ -10,6 +10,7 @@
 
 <script lang="ts">
 	import { integerFromInput } from '../numbers';
+	import { automationEvents } from '$lib/core/ha/connection';
 	import { lang } from '$lib/core/i18n';
 	import { screenOverrides } from '$lib/core/app/screen';
 	import type { AlertChimes, AlertSeverity } from '../../config';
@@ -73,6 +74,13 @@
 </script>
 
 <SettingsSection id="alerts" title={$lang('hearth_alerts')} scope="dashboard">
+	{#if $automationEvents === 'refused'}
+		<SettingsRow
+			icon="info"
+			label={$lang('hearth_automation_events_refused')}
+			sub={$lang('hearth_automation_events_refused_sub')}
+		/>
+	{/if}
 	{#each $hearthConfig.alerts ?? [] as rule, index (rule.id)}
 		<SettingsRow
 			icon={rule.icon || 'notifications_active'}

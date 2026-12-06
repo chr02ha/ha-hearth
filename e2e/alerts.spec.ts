@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test, type APIRequestContext } from '@playwright/test';
+import { clickEditEntry } from './edit-entry';
 
 const FAKE_HASS = `http://127.0.0.1:${process.env.E2E_HASS_PORT ?? 8124}`;
 const HEARTH_FILE = new URL('./fixture/data/hearth.yaml', import.meta.url);
@@ -241,4 +242,54 @@ test('a camera popup takes the shape of the picture and shows all of it', async 
 	expect(
 		await sheet.locator('.player img').evaluate((image) => getComputedStyle(image).objectFit)
 	).toBe('contain');
+});
+
+test.describe('as a regular Home Assistant user', () => {
+	test.beforeEach(async ({ request }) => {
+		await request.post(`${FAKE_HASS}/_test/user`, { data: { is_admin: false } });
+	});
+	test.afterEach(async ({ request }) => {
+		await request.post(`${FAKE_HASS}/_test/user`, { data: { is_admin: true } });
+	});
+
+	test('rule alerts still show and events from automations do not arrive', async ({
+		page,
+		request
+	}) => {
+		await page.goto('/');
+		await expect(page.getByRole('button', { name: /Desk lamp/ })).toBeVisible();
+		await fire(request, { action: 'alert', title: 'From an automation' });
+		await request.post(`${FAKE_HASS}/_test/state`, {
+			data: { entity_id: 'binary_sensor.door', state: 'on' }
+		});
+		await expect(page.getByRole('alertdialog', { name: 'Front door open' })).toBeVisible({
+			timeout: 5000
+		});
+		await expect(page.getByRole('alertdialog', { name: 'From an automation' })).toHaveCount(0);
+	});
+
+	test('Settings says that automations cannot reach the screen', async ({ page }) => {
+		await page.goto('/');
+		await clickEditEntry(page);
+		await page.getByRole('button', { name: 'Settings', exact: true }).click();
+		const sheet = page.getByRole('dialog', { name: 'Settings' });
+		await sheet
+			.getByRole('navigation', { name: 'Settings sections' })
+			.getByRole('button', { name: 'Alerts' })
+			.click();
+		await expect(sheet.getByText('Automations cannot reach this screen')).toBeVisible();
+	});
+});
+
+test('Settings has no note about automations for an administrator', async ({ page }) => {
+	await page.goto('/');
+	await clickEditEntry(page);
+	await page.getByRole('button', { name: 'Settings', exact: true }).click();
+	const sheet = page.getByRole('dialog', { name: 'Settings' });
+	await sheet
+		.getByRole('navigation', { name: 'Settings sections' })
+		.getByRole('button', { name: 'Alerts' })
+		.click();
+	await expect(sheet.getByText('Add alert')).toBeVisible();
+	await expect(sheet.getByText('Automations cannot reach this screen')).toHaveCount(0);
 });

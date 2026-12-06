@@ -76,6 +76,23 @@ describe('TokenPrompt', () => {
 		});
 	});
 
+	it('closes on an accepted token even when a subscription then fails', async () => {
+		const onclose = vi.fn();
+		configuration.set({ hassUrl: 'http://ha.local', revision: 3 });
+		vi.stubGlobal(
+			'fetch',
+			vi.fn().mockResolvedValue({ ok: true, json: async () => ({ revision: 4 }) })
+		);
+		render(TokenPrompt, { onclose });
+		await fireEvent.input(screen.getByLabelText('Long-lived access token'), {
+			target: { value: 'secret-token' }
+		});
+		await fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+		await waitFor(() => expect(screen.getByRole('status').textContent).toContain('Checking'));
+		health.set('degraded');
+		await waitFor(() => expect(onclose).toHaveBeenCalledTimes(1));
+	});
+
 	it('says the token was rejected when the server finds Home Assistant refuses it', async () => {
 		const onclose = vi.fn();
 		configuration.set({ hassUrl: 'http://ha.local', revision: 3 });

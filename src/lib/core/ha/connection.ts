@@ -34,15 +34,31 @@ export const services = writable<HassServices>();
 
 /**
  * booting: no connection has succeeded yet
- * connected: socket open and every subscription live
- * degraded: socket open but a subscription failed, so some data is stale
+ * connected: socket open and no subscription is known to have failed
+ * degraded: socket open but a subscription failed, so some data is stale.
+ *   A HEARTH events subscription that Home Assistant refuses because the user
+ *   is not an administrator does not count; see `automationEvents`.
  * lost: the socket dropped and the library is reconnecting
  */
 export type ConnectionHealth = 'booting' | 'connected' | 'degraded' | 'lost';
 export const health = writable<ConnectionHealth>('booting');
 
-/** True only while the socket is open; the guard for sending commands. */
-export const connected = derived(health, ($health) => $health === 'connected');
+/** Whether the websocket can carry a request: a degraded socket is open, only some subscription failed. */
+export function isSocketOpen(state: ConnectionHealth): boolean {
+	return state === 'connected' || state === 'degraded';
+}
+
+/** True while the socket is open; the guard for sending commands and reading data. */
+export const connected = derived(health, isSocketOpen);
+
+/**
+ * Whether HEARTH events from automations reach this connection. Home Assistant
+ * only lets administrators subscribe to them, so a regular user is refused.
+ * Pending is anything not confirmed for the current socket: connecting,
+ * offline, or a subscription that failed for another reason.
+ */
+export type AutomationEvents = 'pending' | 'live' | 'refused';
+export const automationEvents = writable<AutomationEvents>('pending');
 
 /** Latest HEARTH trigger event name, for surfaces that react to remote commands. */
 export const event = writable<string | undefined>();
@@ -205,11 +221,84 @@ async function storedSignIn(hassUrl: string): Promise<Auth | undefined> {
 	return new Auth(tokens, tokenStorage.saveTokens);
 }
 
-function trackSubscription(subscription: Promise<unknown>, channel: string) {
-	void subscription.catch((error) => {
+// bumped whenever the socket behind the connection changes (connect, drop,
+// stop), so an answer that belongs to an earlier socket can be told apart
+let socketGeneration = 0;
+
+/**
+ * Opens the subscriptions that report their own outcome. Both end with their
+ * socket and are opened again here after every reconnect: the library would
+ * otherwise retry them out of sight, where a refusal goes unhandled.
+ */
+function openSubscriptions(conn: Connection) {
+	socketGeneration += 1;
+	const generation = socketGeneration;
+	const current = () => get(connection) === conn && socketGeneration === generation;
+	const failed = (channel: string, error: unknown) => {
+		if (!current()) return;
 		console.error(`Home Assistant ${channel} subscription failed`, error);
-		health.update((current) => (current === 'connected' ? 'degraded' : current));
-	});
+		health.update((state) => (state === 'connected' ? 'degraded' : state));
+	};
+	automationEvents.set('pending');
+
+	void conn
+		.subscribeMessage(
+			(message: { variables?: { trigger?: { event?: { data?: unknown } } } }) => {
+				if (!current()) return;
+				const data = message?.variables?.trigger?.event?.data;
+				if (!data || typeof data !== 'object' || Array.isArray(data)) return;
+				for (const listener of hearthEventListeners) listener(data as Record<string, unknown>);
+				const trigger = (data as { event?: unknown }).event;
+				if (typeof trigger !== 'string') return;
+				event.set(trigger);
+				for (const listener of triggerListeners) listener(trigger);
+				if (trigger === 'refresh') requestReload();
+			},
+			{
+				type: 'subscribe_trigger',
+				trigger: { platform: 'event', event_type: 'HEARTH' }
+			},
+			{ resubscribe: false }
+		)
+		.then(
+			() => {
+				if (current()) automationEvents.set('live');
+			},
+			(error) => {
+				if ((error as { code?: unknown } | null)?.code !== 'unauthorized') {
+					failed('HEARTH events', error);
+				} else if (current()) {
+					console.info('Home Assistant sends HEARTH events to administrators only');
+					automationEvents.set('refused');
+				}
+			}
+		);
+
+	void conn
+		.subscribeMessage(
+			(data: {
+				type: 'added' | 'removed' | 'current' | 'updated';
+				notifications: Record<string, PersistentNotification>;
+			}) => {
+				if (!current()) return;
+				if (data?.type === 'current') {
+					persistentNotifications.set(data?.notifications);
+				} else if (data?.type === 'added' || data?.type === 'updated') {
+					persistentNotifications.update((notifications) => ({
+						...notifications,
+						...data?.notifications
+					}));
+				} else if (data?.type === 'removed') {
+					persistentNotifications.update((notifications) => {
+						for (const id of Object.keys(data?.notifications)) delete notifications[id];
+						return { ...notifications };
+					});
+				}
+			},
+			{ type: 'persistent_notification/subscribe' },
+			{ resubscribe: false }
+		)
+		.catch((error) => failed('persistent notifications', error));
 }
 
 export async function authentication(
@@ -291,63 +380,23 @@ export async function authentication(
 
 		conn.addEventListener('ready', () => {
 			console.debug('connected.');
-			if (get(connection) === conn) health.set('connected');
+			if (get(connection) !== conn) return;
+			health.set('connected');
+			openSubscriptions(conn);
 		});
 		conn.addEventListener('disconnected', () => {
 			console.debug('connecting...');
-			if (get(connection) === conn) health.set('lost');
+			if (get(connection) !== conn) return;
+			health.set('lost');
+			socketGeneration += 1;
+			automationEvents.set('pending');
 		});
 		conn.addEventListener('reconnect-error', () => {
 			console.error('ERR_INVALID_AUTH.');
 			if (get(connection) === conn) health.set('lost');
 		});
 
-		trackSubscription(
-			conn.subscribeMessage(
-				(message: { variables?: { trigger?: { event?: { data?: unknown } } } }) => {
-					if (get(connection) !== conn) return;
-					const data = message?.variables?.trigger?.event?.data;
-					if (!data || typeof data !== 'object' || Array.isArray(data)) return;
-					for (const listener of hearthEventListeners) listener(data as Record<string, unknown>);
-					const trigger = (data as { event?: unknown }).event;
-					if (typeof trigger !== 'string') return;
-					event.set(trigger);
-					for (const listener of triggerListeners) listener(trigger);
-					if (trigger === 'refresh') requestReload();
-				},
-				{
-					type: 'subscribe_trigger',
-					trigger: { platform: 'event', event_type: 'HEARTH' }
-				}
-			),
-			'HEARTH events'
-		);
-
-		trackSubscription(
-			conn.subscribeMessage(
-				(data: {
-					type: 'added' | 'removed' | 'current' | 'updated';
-					notifications: Record<string, PersistentNotification>;
-				}) => {
-					if (get(connection) !== conn) return;
-					if (data?.type === 'current') {
-						persistentNotifications.set(data?.notifications);
-					} else if (data?.type === 'added' || data?.type === 'updated') {
-						persistentNotifications.update((notifications) => ({
-							...notifications,
-							...data?.notifications
-						}));
-					} else if (data?.type === 'removed') {
-						persistentNotifications.update((notifications) => {
-							for (const id of Object.keys(data?.notifications)) delete notifications[id];
-							return { ...notifications };
-						});
-					}
-				},
-				{ type: 'persistent_notification/subscribe' }
-			),
-			'persistent notifications'
-		);
+		openSubscriptions(conn);
 	} catch (error) {
 		if (!isCurrent()) return;
 		if (error === ERR_INVALID_AUTH && configuration.token) tokenNeeded.set(true);
@@ -462,6 +511,8 @@ export function stopConnection() {
 	connection.set(undefined);
 	previous?.close();
 	health.set('booting');
+	socketGeneration += 1;
+	automationEvents.set('pending');
 }
 
 /** The live connection, or undefined while booting. */

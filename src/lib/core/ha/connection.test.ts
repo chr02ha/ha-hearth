@@ -11,13 +11,16 @@ import {
 import {
 	authentication,
 	authorizedFetch,
+	automationEvents,
 	connected,
 	connection,
 	connectionError,
 	failedAttempts,
 	health,
+	persistentNotifications,
 	startConnection,
 	stopConnection,
+	subscribeHearthEvents,
 	tokenNeeded
 } from './connection';
 
@@ -480,5 +483,198 @@ describe('authorizedFetch', () => {
 		});
 		await authentication({ hassUrl: 'http://localhost:8123', token: 'screen' });
 		expect(await signature()).toBe('Bearer screen');
+	});
+});
+
+describe('subscriptions', () => {
+	const REFUSED = { code: 'unauthorized', message: 'Unauthorized' };
+	type Deferred = {
+		resolve: (unsubscribe: () => Promise<void>) => void;
+		reject: (error: unknown) => void;
+	};
+	type Outcome = 'ok' | typeof REFUSED | Error;
+
+	/** A socket whose subscriptions settle as told, per message type and in call order. */
+	function fakeSocket(outcomes: Record<string, Outcome[]>) {
+		const listeners: Record<string, () => void> = {};
+		const sent: string[] = [];
+		const callbacks: Record<string, ((message: unknown) => void)[]> = {};
+		const socket = {
+			close: vi.fn(),
+			addEventListener: vi.fn((name: string, listener: () => void) => {
+				listeners[name] = listener;
+			}),
+			subscribeMessage: vi.fn(
+				async (callback: (message: unknown) => void, message: { type: string }) => {
+					sent.push(message.type);
+					(callbacks[message.type] ??= []).push(callback);
+					const outcome = outcomes[message.type]?.shift() ?? 'ok';
+					if (outcome !== 'ok') throw outcome;
+					return async () => {};
+				}
+			)
+		} as unknown as Connection;
+		return { socket, sent, callbacks, fire: (name: string) => listeners[name]() };
+	}
+
+	async function connect(outcomes: Record<string, Outcome[]>) {
+		const fake = fakeSocket(outcomes);
+		vi.mocked(createConnection).mockResolvedValue(fake.socket);
+		await authentication({ hassUrl: 'http://localhost:8123', token: 'test' });
+		await Promise.resolve();
+		return fake;
+	}
+
+	const settle = () => new Promise((resolve) => setTimeout(resolve));
+
+	beforeEach(() => {
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+		vi.spyOn(console, 'info').mockImplementation(() => {});
+		vi.spyOn(console, 'debug').mockImplementation(() => {});
+	});
+
+	it('counts a degraded socket as connected', () => {
+		health.set('degraded');
+		expect(get(connected)).toBe(true);
+		health.set('lost');
+		expect(get(connected)).toBe(false);
+		health.set('booting');
+		expect(get(connected)).toBe(false);
+	});
+
+	it('reports automation events as live for an administrator', async () => {
+		await connect({});
+		await settle();
+		expect(get(health)).toBe('connected');
+		expect(get(automationEvents)).toBe('live');
+	});
+
+	it('stays connected when Home Assistant refuses HEARTH events to a regular user', async () => {
+		await connect({ subscribe_trigger: [REFUSED] });
+		await settle();
+		expect(get(health)).toBe('connected');
+		expect(get(automationEvents)).toBe('refused');
+		expect(console.error).not.toHaveBeenCalled();
+	});
+
+	it('degrades when the HEARTH subscription fails for another reason', async () => {
+		await connect({ subscribe_trigger: [new Error('boom')] });
+		await settle();
+		expect(get(health)).toBe('degraded');
+		expect(get(automationEvents)).toBe('pending');
+	});
+
+	it('degrades on a failed notification subscription even when events are refused', async () => {
+		await connect({
+			subscribe_trigger: [REFUSED],
+			'persistent_notification/subscribe': [new Error('boom')]
+		});
+		await settle();
+		expect(get(health)).toBe('degraded');
+		expect(get(automationEvents)).toBe('refused');
+	});
+
+	it('asks again after a reconnect and follows the new answer', async () => {
+		const fake = await connect({ subscribe_trigger: ['ok', REFUSED, 'ok'] });
+		await settle();
+		expect(get(automationEvents)).toBe('live');
+
+		fake.fire('disconnected');
+		expect(get(health)).toBe('lost');
+		expect(get(automationEvents)).toBe('pending');
+		fake.fire('ready');
+		await settle();
+		expect(get(health)).toBe('connected');
+		expect(get(automationEvents)).toBe('refused');
+
+		fake.fire('disconnected');
+		fake.fire('ready');
+		await settle();
+		expect(get(automationEvents)).toBe('live');
+		expect(fake.sent.filter((type) => type === 'subscribe_trigger')).toHaveLength(3);
+		expect(fake.sent.filter((type) => type === 'persistent_notification/subscribe')).toHaveLength(
+			3
+		);
+	});
+
+	it('recovers from a failed subscription on the next reconnect', async () => {
+		const fake = await connect({ 'persistent_notification/subscribe': [new Error('boom')] });
+		await settle();
+		expect(get(health)).toBe('degraded');
+		fake.fire('disconnected');
+		fake.fire('ready');
+		await settle();
+		expect(get(health)).toBe('connected');
+	});
+
+	it('leaves the subscriptions to Hearth, not to the library', async () => {
+		const fake = await connect({});
+		for (const call of vi.mocked(fake.socket.subscribeMessage).mock.calls) {
+			expect(call[2]).toEqual({ resubscribe: false });
+		}
+	});
+
+	it.each([
+		['a refusal', (answer: Deferred) => answer.reject(REFUSED)],
+		['an acceptance', (answer: Deferred) => answer.resolve(async () => {})]
+	])('ignores %s that arrives after the connection was stopped', async (_name, answer) => {
+		const fake = fakeSocket({});
+		const answers: Record<string, Deferred> = {};
+		vi.mocked(fake.socket.subscribeMessage).mockImplementation(
+			(_callback: unknown, message: { type: string }) =>
+				new Promise((resolve, reject) => (answers[message.type] = { resolve, reject }))
+		);
+		vi.mocked(createConnection).mockResolvedValue(fake.socket);
+		await authentication({ hassUrl: 'http://localhost:8123', token: 'test' });
+		stopConnection();
+		answer(answers.subscribe_trigger);
+		await settle();
+		expect(get(automationEvents)).toBe('pending');
+	});
+
+	it('drops events and notifications that still arrive for an earlier socket', async () => {
+		const fake = await connect({});
+		const listener = vi.fn();
+		const unsubscribe = subscribeHearthEvents(listener);
+		const hearthEvent = { variables: { trigger: { event: { data: { action: 'wake' } } } } };
+		const notification = { type: 'current', notifications: { stale: { title: 'Stale' } } };
+		persistentNotifications.set({});
+
+		fake.fire('disconnected');
+		fake.fire('ready');
+		fake.callbacks.subscribe_trigger[0](hearthEvent);
+		fake.callbacks['persistent_notification/subscribe'][0](notification);
+		expect(listener).not.toHaveBeenCalled();
+		expect(get(persistentNotifications)).toEqual({});
+
+		fake.callbacks.subscribe_trigger[1](hearthEvent);
+		expect(listener).toHaveBeenCalledOnce();
+		unsubscribe();
+	});
+
+	it('ignores an answer from before a drop once the socket is back', async () => {
+		const answers: ((error: unknown) => void)[] = [];
+		const fake = fakeSocket({});
+		vi.mocked(fake.socket.subscribeMessage).mockImplementation(
+			(_callback: unknown, message: { type: string }) =>
+				message.type === 'subscribe_trigger'
+					? new Promise((_resolve, reject) => answers.push(reject))
+					: Promise.resolve(async () => {})
+		);
+		vi.mocked(createConnection).mockResolvedValue(fake.socket);
+		await authentication({ hassUrl: 'http://localhost:8123', token: 'test' });
+		fake.fire('disconnected');
+		fake.fire('ready');
+		answers[0](new Error('from the old socket'));
+		await settle();
+		expect(get(health)).toBe('connected');
+		expect(get(automationEvents)).toBe('pending');
+	});
+
+	it('forgets the answer when the connection stops', async () => {
+		await connect({ subscribe_trigger: [REFUSED] });
+		await settle();
+		stopConnection();
+		expect(get(automationEvents)).toBe('pending');
 	});
 });

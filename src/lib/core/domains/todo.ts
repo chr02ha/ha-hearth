@@ -1,6 +1,6 @@
 import { get, writable, type Readable } from 'svelte/store';
 import type { Connection } from 'home-assistant-js-websocket';
-import { connection, health, type ConnectionHealth } from '../ha/connection';
+import { connection, health, isSocketOpen } from '../ha/connection';
 import { callEntityService } from '../ha/commands';
 import { states } from '../ha/entities';
 import { DATA_REFRESH_MS } from '../ha/history';
@@ -242,11 +242,6 @@ function errorCode(error: unknown): unknown {
 	return error && typeof error === 'object' ? (error as { code?: unknown }).code : undefined;
 }
 
-// a degraded socket is open, only some other subscription failed
-function isLive(state: ConnectionHealth) {
-	return state === 'connected' || state === 'degraded';
-}
-
 /**
  * Subscribes to todo/item/subscribe. Only a Home Assistant without the
  * command falls back to polling; any other refusal retries with a growing
@@ -301,7 +296,7 @@ export const homeAssistantTodoSource: TodoSource = {
 		function sync() {
 			if (stopped || polling) return;
 			const conn = get(connection);
-			const live = conn && isLive(get(health)) ? conn : undefined;
+			const live = conn && isSocketOpen(get(health)) ? conn : undefined;
 			// a subscription still in flight on a dropped socket never answers
 			if (run && run.conn !== live) {
 				run.stop?.();
