@@ -80,7 +80,7 @@ actions:
 
 Every action accepts `device`, a name or a list of names. Without it, every screen acts on the event. With it, only screens whose device name matches exactly act on it; an empty name or list reaches no screen. Set the name under This screen > Device name, which is stored in that browser, or with `?device=<name>` in the URL.
 
-When the doorbell rings, open the camera's live stream as a popup on the hallway tablet, and close it after a minute. `open_popup` wakes the screen by itself:
+When the doorbell rings, open the camera's live stream as a popup on the hallway tablet, and close it after a minute. A camera's popup takes the shape of its picture and grows as large as the screen allows. `open_popup` wakes the screen by itself:
 
 ```yaml
 alias: Doorbell camera popup

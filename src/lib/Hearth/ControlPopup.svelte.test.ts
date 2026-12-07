@@ -26,6 +26,25 @@ describe('ControlPopup', () => {
 		document.body.innerHTML = '';
 	});
 
+	it('grows with the picture for a camera only', async () => {
+		states.set({
+			'camera.door': hassEntity('camera.door', 'idle', { friendly_name: 'Door' }),
+			'switch.pump': hassEntity('switch.pump', 'off', { friendly_name: 'Pump' })
+		});
+		render(ControlPopup);
+		const wide = async (next: NonNullable<Parameters<typeof popup.set>[0]>) => {
+			popup.set(next);
+			await tick();
+			return screen.getByRole('dialog').classList.contains('wide');
+		};
+		expect(await wide({ kind: 'detail', entity: 'camera.door', name: 'Door' })).toBe(true);
+		// a read-only sheet shows no picture
+		expect(
+			await wide({ kind: 'detail', entity: 'camera.door', name: 'Door', readonly: true })
+		).toBe(false);
+		expect(await wide({ kind: 'detail', entity: 'switch.pump', name: 'Pump' })).toBe(false);
+	});
+
 	it('is a named modal dialog that takes focus and hands it back on close', async () => {
 		const { opener } = await openFan();
 		const dialog = screen.getByRole('dialog', { name: 'Ceiling' });

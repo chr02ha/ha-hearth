@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { expect, test, type APIRequestContext } from '@playwright/test';
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { clickEditEntry } from './edit-entry';
 
 const FAKE_HASS = `http://127.0.0.1:${process.env.E2E_HASS_PORT ?? 8124}`;
@@ -216,32 +216,84 @@ test('an alert without a tag is named by its multi-word title', async ({ page, r
 	await expect(alert).toHaveCount(0);
 });
 
-test('a camera popup takes the shape of the picture and shows all of it', async ({
-	page,
-	request
-}) => {
+async function openCameraPopup(
+	page: Page,
+	request: APIRequestContext,
+	picture: { width: number; height: number }
+) {
 	await page.route('**/camera-picture.svg*', (route) =>
 		route.fulfill({
 			contentType: 'image/svg+xml',
-			body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="teal"/></svg>'
+			body: `<svg xmlns="http://www.w3.org/2000/svg" width="${picture.width}" height="${picture.height}"><rect width="100%" height="100%" fill="teal"/></svg>`
 		})
 	);
 	await request.post(`${FAKE_HASS}/_test/state`, {
-		data: { entity_id: 'camera.front', attributes: { entity_picture: '/camera-picture.svg' } }
+		data: {
+			entity_id: 'camera.front',
+			attributes: { entity_picture: '/camera-picture.svg', brand: 'Acme' }
+		}
 	});
 	await fire(request, { action: 'open_popup', entity: 'camera.front' });
 	const sheet = page.getByRole('dialog', { name: 'Front camera' });
 	await expect(sheet).toBeVisible();
 	const player = sheet.locator('.player');
+	const shape = Math.round((picture.width / picture.height) * 100) / 100;
 	await expect
 		.poll(async () => {
 			const box = await player.boundingBox();
 			return box ? Math.round((box.width / box.height) * 100) / 100 : 0;
 		})
-		.toBe(1.33);
+		.toBe(shape);
+	const measured = await sheet.evaluate((node) => {
+		const box = node.getBoundingClientRect();
+		const picture = node.querySelector('.player')!.getBoundingClientRect();
+		return {
+			box: { left: box.left, right: box.right, top: box.top, bottom: box.bottom },
+			scrolls: node.scrollHeight > node.clientHeight,
+			player: { width: picture.width, height: picture.height },
+			viewport: { width: window.innerWidth, height: window.innerHeight }
+		};
+	});
+	// the whole sheet is on screen with nothing to scroll to
+	expect(measured.scrolls).toBe(false);
+	expect(measured.box.left).toBeGreaterThanOrEqual(0);
+	expect(measured.box.top).toBeGreaterThanOrEqual(0);
+	expect(measured.box.right).toBeLessThanOrEqual(measured.viewport.width);
+	expect(measured.box.bottom).toBeLessThanOrEqual(measured.viewport.height);
+	await expect(sheet.getByRole('button', { name: 'Close' })).toBeInViewport();
+	return { sheet, ...measured };
+}
+
+test('a camera popup takes the shape of the picture and shows all of it', async ({
+	page,
+	request
+}) => {
+	const { sheet } = await openCameraPopup(page, request, { width: 400, height: 300 });
 	expect(
 		await sheet.locator('.player img').evaluate((image) => getComputedStyle(image).objectFit)
 	).toBe('contain');
+});
+
+test('a camera popup is as large as the screen allows', async ({ page, request }) => {
+	const wide = await openCameraPopup(page, request, { width: 1920, height: 1080 });
+	// the height limits a 16:9 picture here, and the sheet uses nearly all of it
+	expect(wide.box.bottom - wide.box.top).toBeGreaterThan(wide.viewport.height - 60);
+	expect(wide.player.width).toBeGreaterThan(800);
+	expect(wide.box.right - wide.box.left).toBeLessThan(wide.player.width + 60);
+});
+
+test('a camera popup fits an upright picture by its height', async ({ page, request }) => {
+	const upright = await openCameraPopup(page, request, { width: 300, height: 400 });
+	expect(upright.box.bottom - upright.box.top).toBeGreaterThan(upright.viewport.height - 60);
+	// the sheet keeps its usual width around a narrow picture
+	expect(Math.round(upright.box.right - upright.box.left)).toBe(440);
+});
+
+test('a camera popup on a narrow screen stays a bottom sheet', async ({ page, request }) => {
+	await page.setViewportSize({ width: 800, height: 600 });
+	const narrow = await openCameraPopup(page, request, { width: 1920, height: 1080 });
+	expect(narrow.box.right - narrow.box.left).toBe(800);
+	expect(narrow.box.bottom).toBe(600);
 });
 
 test.describe('as a regular Home Assistant user', () => {
