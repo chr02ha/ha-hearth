@@ -54,15 +54,17 @@ The locales are the Home Assistant files present. The server merges the Home Ass
 A change only needs to add or edit English. Other locales are translated once per release, see [releasing](release.md); until then they show the English text.
 
 1. Add the key to `static/translations/hearth/en.json`, keeping keys sorted. `just translations-check --fix` sorts every file and creates missing locale files. After removing a key from English, `just translations-check --fix --prune` also drops it from every locale and prints each key it drops; without `--prune` such keys are reported as extra.
-2. At release time, for each locale, list what it still needs, translate the values and merge them back:
+2. At release time, list what every locale still needs, translate the values and merge them back:
 
    ```sh
-   just translations-missing de --out /tmp/de.json
-   # replace every English value in /tmp/de.json with its German translation
-   just translations-apply de /tmp/de.json
+   just translations-missing --all --out /tmp/pending.json --glossary /tmp/glossary.json
+   # replace every English value in /tmp/pending.json with its translation
+   just translations-apply --all /tmp/pending.json
    ```
 
-   `translations-missing` lists keys that are missing, outdated, empty or have different placeholders, each with its English text. `translations-apply` refuses the whole file if a key is unknown, a value is empty, its `{placeholders}` differ from English or it is the same as English. Pass `--allow-identical` when words really read the same in both languages. Otherwise it writes the translations and their source hashes with sorted keys. Keep `{name}` placeholders as they are and translate only the text around them.
+   `translations-missing` lists keys that are missing, outdated, empty or have different placeholders, each with its English text, grouped by locale. `--glossary` also writes the existing translations of the strings closest to the pending ones, as English text to locale to translation, so a word such as "Sidebar" stays the same word in each locale. `translations-apply` refuses the whole file if a locale or key is unknown, a value is empty, its `{placeholders}` differ from English or it is the same as English. Pass `--allow-identical` when words really read the same in both languages; variants of English such as `en-GB` never need it. Otherwise it writes the translations and their source hashes with sorted keys. Keep `{name}` placeholders as they are and translate only the text around them.
+
+   Both commands take a locale in place of `--all` to work on one, for example `just translations-missing de --out /tmp/de.json`; that file is a flat object of key to text.
 
 3. Run `just translations-check` for all locales, or `just translations-check --locale de` to list every issue of one locale.
 

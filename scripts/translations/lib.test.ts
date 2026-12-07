@@ -4,8 +4,11 @@ import {
 	applyTranslations,
 	checkEnglish,
 	checkLocale,
+	glossary,
+	isEnglishVariant,
 	pendingKeys,
 	placeholders,
+	relatedKeys,
 	serialize,
 	sourceHash,
 	prune
@@ -159,6 +162,48 @@ describe('pendingKeys', () => {
 			hearth_greeting: english.hearth_greeting,
 			hearth_save: english.hearth_save
 		});
+	});
+});
+
+describe('relatedKeys', () => {
+	const strings = {
+		hearth_full_width: 'Full width',
+		hearth_save: 'Save',
+		hearth_sidebar: 'Sidebar',
+		hearth_sidebar_hint: 'Widgets in the sidebar show on every page of the dashboard',
+		hearth_sidebar_width: 'Sidebar width'
+	};
+
+	it('ranks short strings made of the pending words first and skips unrelated ones', () => {
+		expect(relatedKeys(strings, { hearth_sidebar_width: strings.hearth_sidebar_width })).toEqual([
+			'hearth_sidebar',
+			'hearth_full_width',
+			'hearth_sidebar_hint'
+		]);
+	});
+
+	it('keeps only the best matches up to the limit', () => {
+		expect(relatedKeys(strings, { hearth_sidebar_width: strings.hearth_sidebar_width }, 1)).toEqual(
+			['hearth_sidebar']
+		);
+	});
+});
+
+describe('glossary', () => {
+	it('maps English text to the translation each locale already has', () => {
+		expect(
+			glossary(english, ['hearth_save', 'hearth_ok'], {
+				de: { hearth_save: 'Sichern', hearth_ok: '' },
+				fr: { hearth_save: 'Enregistrer' },
+				pl: {}
+			})
+		).toEqual({ Save: { de: 'Sichern', fr: 'Enregistrer' } });
+	});
+});
+
+describe('isEnglishVariant', () => {
+	it('is true for regional English only', () => {
+		expect(['en-GB', 'en', 'eo', 'de'].map(isEnglishVariant)).toEqual([true, false, false, false]);
 	});
 });
 
