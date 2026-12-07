@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "Čipi kartītē, kas ar vienu pieskārienu sāk atskaņošanas sarakstu, albumu, izpildītāju vai ierakstu. Ierīces izvēlei nepieciešams SpotifyPlus.",
 	"hearth_show_active_count_in_header": "Rādīt aktīvo skaitu galvenē",
-	"hearth_show_favorites_page": "Rādīt izlases lapu",
-	"hearth_show_favorites_page_sub": "Vienības, kas atzīmētas ar zvaigznīti to uznirstošajā logā, kā pirmā lapa pie 900 px un šaurāk",
 	"hearth_show_more": "Rādīt vairāk",
 	"hearth_show_seconds": "Rādīt sekundes",
 	"hearth_shown_while_the_switch_entity_reads": "Tiek rādīts, kamēr pārslēgšanas vienība rāda nakti. Šī cilne priekšskata nakts motīvu.",

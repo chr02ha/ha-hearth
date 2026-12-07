@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "ბარათზე არსებული ჩიფები, რომლებიც ერთი შეხებით იწყებენ დასაკრავ სიას, ალბომს, შემსრულებელს ან ტრეკს. მოწყობილობის ასარჩევად საჭიროა SpotifyPlus.",
 	"hearth_show_active_count_in_header": "აქტიურების რაოდენობის ჩვენება სათაურში",
-	"hearth_show_favorites_page": "ფავორიტების გვერდის ჩვენება",
-	"hearth_show_favorites_page_sub": "ობიექტები, რომლებიც მათ ამომხტარ ფანჯარაში ვარსკვლავითაა მონიშნული, პირველ გვერდად 900 px-ზე და უფრო ვიწროზე",
 	"hearth_show_more": "მეტის ჩვენება",
 	"hearth_show_seconds": "წამების ჩვენება",
 	"hearth_shown_while_the_switch_entity_reads": "ნაჩვენებია, როცა გადამრთველის ობიექტი აჩვენებს ღამეს. ეს ჩანართი ღამის თემას წინასწარ აჩვენებს.",

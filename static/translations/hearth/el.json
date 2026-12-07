@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI Spotify",
 	"hearth_shortcuts_hint": "Chips στην κάρτα που ξεκινούν μια λίστα αναπαραγωγής, άλμπουμ, καλλιτέχνη ή κομμάτι με ένα πάτημα. Απαιτεί το SpotifyPlus για επιλογή συσκευής.",
 	"hearth_show_active_count_in_header": "Εμφάνιση πλήθους ενεργών στην κεφαλίδα",
-	"hearth_show_favorites_page": "Εμφάνιση σελίδας αγαπημένων",
-	"hearth_show_favorites_page_sub": "Οντότητες με αστέρι στο αναδυόμενο παράθυρό τους, ως πρώτη σελίδα στα 900 px και στενότερα",
 	"hearth_show_more": "Εμφάνιση περισσότερων",
 	"hearth_show_seconds": "Εμφάνιση δευτερολέπτων",
 	"hearth_shown_while_the_switch_entity_reads": "Εμφανίζεται όσο η οντότητα διακόπτη δείχνει νύχτα. Αυτή η καρτέλα προεπισκοπεί το νυχτερινό θέμα.",

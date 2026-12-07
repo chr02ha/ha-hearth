@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI Spotify",
 	"hearth_shortcuts_hint": "Chip pada kartu yang memulai playlist, album, artis, atau lagu dengan satu ketukan. Memerlukan SpotifyPlus untuk pemilihan perangkat.",
 	"hearth_show_active_count_in_header": "Tampilkan jumlah aktif di header",
-	"hearth_show_favorites_page": "Tampilkan halaman favorit",
-	"hearth_show_favorites_page_sub": "Entitas yang diberi bintang di popup-nya, sebagai halaman pertama pada 900 px dan lebih sempit",
 	"hearth_show_more": "Tampilkan lebih banyak",
 	"hearth_show_seconds": "Tampilkan detik",
 	"hearth_shown_while_the_switch_entity_reads": "Ditampilkan saat entitas sakelar membaca malam. Tab ini menampilkan pratinjau tema malam.",

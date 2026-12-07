@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI de Spotify",
 	"hearth_shortcuts_hint": "Chips en la tarjeta que inician una lista de reproducción, un álbum, un artista o una pista con un toque. Necesita SpotifyPlus para elegir el dispositivo.",
 	"hearth_show_active_count_in_header": "Mostrar el número de activos en el encabezado",
-	"hearth_show_favorites_page": "Mostrar la página de favoritos",
-	"hearth_show_favorites_page_sub": "Entidades marcadas con estrella en su ventana emergente, como primera página a 900 px o menos",
 	"hearth_show_more": "Mostrar más",
 	"hearth_show_seconds": "Mostrar segundos",
 	"hearth_shown_while_the_switch_entity_reads": "Se muestra mientras la entidad del interruptor indique noche. Esta pestaña previsualiza el tema nocturno.",

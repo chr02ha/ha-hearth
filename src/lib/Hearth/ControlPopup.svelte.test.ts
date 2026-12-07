@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { get } from 'svelte/store';
 import { afterEach, describe, expect, it } from 'vitest';
+import { setScreenOverride } from '$lib/core/app/screen';
 import { states } from '$lib/core/ha/entities';
 import { hassEntity } from '$lib/core/ha/testing';
 import { english as en } from '$lib/core/i18n/testing';
@@ -126,8 +127,18 @@ describe('ControlPopup', () => {
 		expect(toggle.getAttribute('aria-checked')).toBe('true');
 	});
 
+	it('has no star on a screen that does not offer favorites', async () => {
+		states.set({ 'switch.pump': hassEntity('switch.pump', 'on') });
+		render(ControlPopup);
+		popup.set({ kind: 'detail', entity: 'switch.pump', name: 'Pump' });
+		await tick();
+		// favorites are for phone width unless set otherwise, and the test screen is wide
+		expect(screen.queryByRole('button', { name: en.hearth_favorite })).toBeNull();
+	});
+
 	it('stars the entity for this browser and unstars it again', async () => {
 		states.set({ 'switch.pump': hassEntity('switch.pump', 'on') });
+		setScreenOverride('favorites', 'all');
 		render(ControlPopup);
 		popup.set({ kind: 'detail', entity: 'switch.pump', name: 'Pump' });
 		await tick();
@@ -140,6 +151,7 @@ describe('ControlPopup', () => {
 
 		await fireEvent.click(star);
 		expect(get(favorites).entities).not.toContain('switch.pump');
+		setScreenOverride('favorites', undefined);
 		localStorage.clear();
 	});
 });

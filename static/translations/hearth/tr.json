@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI'si",
 	"hearth_shortcuts_hint": "Kart üzerinde tek dokunuşla bir çalma listesi, albüm, sanatçı veya parça başlatan çipler. Cihaz seçimi için SpotifyPlus gerekir.",
 	"hearth_show_active_count_in_header": "Başlıkta etkin sayısını göster",
-	"hearth_show_favorites_page": "Favoriler sayfasını göster",
-	"hearth_show_favorites_page_sub": "Açılır pencerelerinde yıldızlanan varlıklar, 900 px ve daha dar ekranlarda ilk sayfa olarak",
 	"hearth_show_more": "Daha fazla göster",
 	"hearth_show_seconds": "Saniyeleri göster",
 	"hearth_shown_while_the_switch_entity_reads": "Anahtar varlığı gece gösterirken gösterilir. Bu sekme gece temasını ön izler.",

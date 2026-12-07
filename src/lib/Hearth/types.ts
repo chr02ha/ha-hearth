@@ -504,6 +504,8 @@ export interface HearthConfig {
 	swipe_navigation_desktop?: boolean;
 	// a small time and date at the start of the phone page strip
 	phone_clock?: boolean;
+	/** Where the star and the favorites page are offered; unset is mobile. */
+	favorites?: FavoritesScope;
 	// extra edge padding in px, for kiosks whose frame covers screen edges
 	padding_x?: number;
 	padding_y?: number;
@@ -519,3 +521,6 @@ export interface HearthConfig {
 	alert_chimes?: AlertChimes;
 	greeting?: PresenceGreeting;
 }
+
+/** none turns favorites off, mobile offers them at 900 px and narrower, all on every screen. */
+export type FavoritesScope = 'none' | 'mobile' | 'all';

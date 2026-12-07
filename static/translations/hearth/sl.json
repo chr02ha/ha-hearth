@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI za Spotify",
 	"hearth_shortcuts_hint": "Žetoni na kartici, ki z enim dotikom zaženejo seznam predvajanja, album, izvajalca ali skladbo. Za izbiro naprave je potreben SpotifyPlus.",
 	"hearth_show_active_count_in_header": "Prikaži število aktivnih v glavi",
-	"hearth_show_favorites_page": "Prikaži stran s priljubljenimi",
-	"hearth_show_favorites_page_sub": "Entitete, označene z zvezdico v njihovem pojavnem oknu, kot prva stran pri 900 px in ožje",
 	"hearth_show_more": "Pokaži več",
 	"hearth_show_seconds": "Prikaži sekunde",
 	"hearth_shown_while_the_switch_entity_reads": "Prikazano, ko entiteta stikala kaže noč. Ta zavihek prikazuje predogled nočne teme.",

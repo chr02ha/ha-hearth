@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI Spotify",
 	"hearth_shortcuts_hint": "Чипи на картці, що одним дотиком запускають плейлист, альбом, виконавця або трек. Для вибору пристрою потрібен SpotifyPlus.",
 	"hearth_show_active_count_in_header": "Показувати кількість активних у заголовку",
-	"hearth_show_favorites_page": "Показувати сторінку вибраного",
-	"hearth_show_favorites_page_sub": "Сутності, позначені зірочкою у спливному вікні, як перша сторінка при 900 px і вужче",
 	"hearth_show_more": "Показати більше",
 	"hearth_show_seconds": "Показувати секунди",
 	"hearth_shown_while_the_switch_entity_reads": "Показується, коли сутність-перемикач повідомляє про ніч. Ця вкладка показує попередній перегляд нічної теми.",

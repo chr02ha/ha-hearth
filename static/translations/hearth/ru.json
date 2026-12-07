@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI Spotify",
 	"hearth_shortcuts_hint": "Чипы на карточке, которые одним нажатием запускают плейлист, альбом, исполнителя или трек. Для выбора устройства нужен SpotifyPlus.",
 	"hearth_show_active_count_in_header": "Показывать число активных в заголовке",
-	"hearth_show_favorites_page": "Показывать страницу избранного",
-	"hearth_show_favorites_page_sub": "Объекты, отмеченные звездочкой в их окне, первой страницей при ширине 900 px и меньше",
 	"hearth_show_more": "Показать больше",
 	"hearth_show_seconds": "Показывать секунды",
 	"hearth_shown_while_the_switch_entity_reads": "Показывается, пока объект-переключатель сообщает ночь. На этой вкладке виден предпросмотр ночной темы.",

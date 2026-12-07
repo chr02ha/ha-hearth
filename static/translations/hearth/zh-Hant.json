@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "卡片上的晶片,可一鍵播放播放清單、專輯、演出者或曲目。需要 SpotifyPlus 才能選擇裝置。",
 	"hearth_show_active_count_in_header": "在標題顯示啟用數量",
-	"hearth_show_favorites_page": "顯示我的最愛頁面",
-	"hearth_show_favorites_page_sub": "在其彈出視窗中加星號的實體,在 900 px 以下時作為第一個頁面",
 	"hearth_show_more": "顯示更多",
 	"hearth_show_seconds": "顯示秒數",
 	"hearth_shown_while_the_switch_entity_reads": "在開關實體讀取為夜間時顯示。此分頁預覽夜間主題。",

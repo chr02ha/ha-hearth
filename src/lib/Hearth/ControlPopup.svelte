@@ -17,7 +17,7 @@
 	import DetailPopup from './DetailPopup.svelte';
 	import { domainIcon } from '$lib/core/domains';
 	import { domainCaption } from './details';
-	import { favorites, toggleFavorite } from './favorites';
+	import { favorites, favoritesAvailable, toggleFavorite } from './favorites';
 
 	/*
 	 * The header power switch, for the kinds whose sheet is about one on/off
@@ -85,16 +85,18 @@
 						<div class="name">{$popup.name}</div>
 						<div class="sub">{domainCaption($popup.entity, $lang)}</div>
 					</div>
-					<button
-						type="button"
-						class="star"
-						class:starred
-						aria-label={$lang('hearth_favorite')}
-						aria-pressed={starred}
-						onclick={() => $popup && toggleFavorite($popup.entity)}
-					>
-						<Icon name="star" fill={starred} size={ICON.tile} />
-					</button>
+					{#if $favoritesAvailable}
+						<button
+							type="button"
+							class="star"
+							class:starred
+							aria-label={$lang('hearth_favorite')}
+							aria-pressed={starred}
+							onclick={() => $popup && toggleFavorite($popup.entity)}
+						>
+							<Icon name="star" fill={starred} size={ICON.tile} />
+						</button>
+					{/if}
 					{#if power}
 						<Switch
 							checked={power.checked}

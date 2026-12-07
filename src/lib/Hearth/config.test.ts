@@ -1104,6 +1104,23 @@ describe('mobile padding overrides', () => {
 	});
 });
 
+describe('favorites scope', () => {
+	it('keeps none and all and drops the default and anything else', () => {
+		const scope = (favorites: unknown) =>
+			normalizeHearthConfig({ rail: [], rooms: [], favorites }).favorites;
+		expect(scope('none')).toBe('none');
+		expect(scope('all')).toBe('all');
+		expect(scope('mobile')).toBeUndefined();
+		expect(scope(false)).toBeUndefined();
+	});
+
+	it('reports an unknown value', () => {
+		expect(hearthConfigIssues({ rail: [], rooms: [], favorites: 'phones' })).toContain(
+			'favorites must be none, mobile or all'
+		);
+	});
+});
+
 describe('sidebar width', () => {
 	it('rounds and clamps into 240-400 and drops the default', () => {
 		const width = (rail_width: unknown) =>

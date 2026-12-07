@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "معرّف URI في Spotify",
 	"hearth_shortcuts_hint": "رقائق على البطاقة تبدأ تشغيل قائمة تشغيل أو ألبوم أو فنان أو مقطع بنقرة واحدة. يتطلب SpotifyPlus لاختيار الجهاز.",
 	"hearth_show_active_count_in_header": "إظهار عدد النشطة في الترويسة",
-	"hearth_show_favorites_page": "إظهار صفحة المفضلة",
-	"hearth_show_favorites_page_sub": "الكيانات المميزة بنجمة في نافذتها المنبثقة، كأول صفحة عند 900 بكسل وأضيق",
 	"hearth_show_more": "عرض المزيد",
 	"hearth_show_seconds": "إظهار الثواني",
 	"hearth_shown_while_the_switch_entity_reads": "يظهر عندما يشير كيان المفتاح إلى الليل. تعرض علامة التبويب هذه معاينة للتصميم الليلي.",

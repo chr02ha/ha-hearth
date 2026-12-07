@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify УРИ",
 	"hearth_shortcuts_hint": "Ознаке на картици које једним додиром покрећу плејлисту, албум, извођача или песму. За избор уређаја потребан је SpotifyПлус.",
 	"hearth_show_active_count_in_header": "Прикажи број активних у заглављу",
-	"hearth_show_favorites_page": "Прикажи страницу омиљених",
-	"hearth_show_favorites_page_sub": "Ентитети означени звездицом у искачућем прозору, као прва страница на 900 пx и уже",
 	"hearth_show_more": "Прикажи више",
 	"hearth_show_seconds": "Прикажи секунде",
 	"hearth_shown_while_the_switch_entity_reads": "Приказује се док ентитет прекидача јавља ноћ. Ова картица приказује преглед ноћне теме.",

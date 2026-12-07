@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "Oznake na kartici koje jednim dodirom pokreću plejlistu, album, izvođača ili pesmu. Za izbor uređaja potreban je SpotifyPlus.",
 	"hearth_show_active_count_in_header": "Prikaži broj aktivnih u zaglavlju",
-	"hearth_show_favorites_page": "Prikaži stranicu omiljenih",
-	"hearth_show_favorites_page_sub": "Entiteti označeni zvezdicom u iskačućem prozoru, kao prva stranica na 900 px i uže",
 	"hearth_show_more": "Prikaži više",
 	"hearth_show_seconds": "Prikaži sekunde",
 	"hearth_shown_while_the_switch_entity_reads": "Prikazuje se dok entitet prekidača javlja noć. Ova kartica prikazuje pregled noćne teme.",

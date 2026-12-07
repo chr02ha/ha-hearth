@@ -43,7 +43,7 @@
 	} from '$lib/core/domains/mediaPlayer';
 	import Icon from './Icon.svelte';
 	import CloseButton from './CloseButton.svelte';
-	import { favorites, toggleFavorite } from './favorites';
+	import { favorites, favoritesAvailable, toggleFavorite } from './favorites';
 
 	let { entity, name }: { entity: string; name: string } = $props();
 
@@ -544,15 +544,17 @@
 	</div>
 
 	<span class="close">
-		<button
-			type="button"
-			class="star"
-			aria-label={$lang('hearth_favorite')}
-			aria-pressed={starred}
-			onclick={() => toggleFavorite(entity)}
-		>
-			<Icon name="star" fill={starred} size={ICON.tile} />
-		</button>
+		{#if $favoritesAvailable}
+			<button
+				type="button"
+				class="star"
+				aria-label={$lang('hearth_favorite')}
+				aria-pressed={starred}
+				onclick={() => toggleFavorite(entity)}
+			>
+				<Icon name="star" fill={starred} size={ICON.tile} />
+			</button>
+		{/if}
 		<CloseButton tone="art" onclick={closePopup} />
 	</span>
 </div>

@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify-URI",
 	"hearth_shortcuts_hint": "Chips auf der Karte, die eine Playlist, ein Album, einen Künstler oder einen Titel mit einem Tippen starten. Benötigt SpotifyPlus für die Geräteauswahl.",
 	"hearth_show_active_count_in_header": "Anzahl aktiver in der Kopfzeile anzeigen",
-	"hearth_show_favorites_page": "Favoritenseite anzeigen",
-	"hearth_show_favorites_page_sub": "Im Popup markierte Entitäten, als erste Seite bei 900 px und schmaler",
 	"hearth_show_more": "Mehr anzeigen",
 	"hearth_show_seconds": "Sekunden anzeigen",
 	"hearth_shown_while_the_switch_entity_reads": "Wird angezeigt, solange die Schalter-Entität Nacht meldet. Dieser Tab zeigt eine Vorschau des Nacht-Themes.",

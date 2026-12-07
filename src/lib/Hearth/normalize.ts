@@ -565,6 +565,7 @@ export function normalizeHearthConfig(raw: unknown): HearthConfig {
 		'swipe_navigation_mobile',
 		'swipe_navigation_desktop',
 		'phone_clock',
+		'favorites',
 		'padding_x',
 		'padding_y',
 		'mobile_padding_x',
@@ -645,6 +646,8 @@ export function normalizeHearthConfig(raw: unknown): HearthConfig {
 		swipe_navigation_mobile: config.swipe_navigation_mobile === true ? true : undefined,
 		swipe_navigation_desktop: config.swipe_navigation_desktop === true ? true : undefined,
 		phone_clock: config.phone_clock === true ? true : undefined,
+		favorites:
+			config.favorites === 'none' || config.favorites === 'all' ? config.favorites : undefined,
 		padding_x: normalizeWholeNumber(config.padding_x, 0),
 		padding_y: normalizeWholeNumber(config.padding_y, 0),
 		mobile_padding_x: normalizeWholeNumber(config.mobile_padding_x, 0),

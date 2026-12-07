@@ -66,7 +66,7 @@
 	import { layerDepth } from '$lib/ui/layers';
 	import { neighborRoom, swipeNav, type SwipeDirection } from './swipeNav';
 	import { loadEditBar, loadEditorHost } from './editLoader';
-	import { favoritesOpen, favoritesPageOffered } from './favorites';
+	import { favoritesOpen, favoritesPageOffered, favoritesShown } from './favorites';
 
 	let showSearch = $state(false);
 
@@ -224,9 +224,9 @@
 
 	let activeRoom = $derived($hearthConfig.rooms.find((room) => room.id === activeRoomId));
 
-	// this browser's favorites stand in for the page on phone-width screens only
-	let favoritesOffered = $derived($narrow && $favoritesPageOffered && !$hearthEditMode);
-	let showFavorites = $derived(favoritesOffered && $favoritesOpen);
+	// this browser's favorites stand in for the page where the screen offers them
+	let favoritesOffered = $derived($favoritesPageOffered);
+	let showFavorites = $derived($favoritesShown);
 
 	// sideways swipes walk the pages in rail order; each layout has its own
 	// setting, since a mouse drag on a wall tablet is a different habit

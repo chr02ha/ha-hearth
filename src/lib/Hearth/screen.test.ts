@@ -34,10 +34,19 @@ describe('resolveScreenSettings', () => {
 			scale: 110,
 			mobileScale: 80,
 			railWidth: 300,
+			favorites: 'mobile',
 			locale: 'de',
 			motion: true,
 			haptics: true
 		});
+	});
+
+	it('offers favorites where the dashboard says unless the screen picks its own', () => {
+		const scope = (dashboard?: 'none' | 'all', own?: 'none' | 'mobile' | 'all') =>
+			resolveScreenSettings({ favorites: dashboard }, undefined, { favorites: own }).favorites;
+		expect(scope('all')).toBe('all');
+		expect(scope('none', 'mobile')).toBe('mobile');
+		expect(scope(undefined, 'none')).toBe('none');
 		expect(resolveScreenSettings({}, undefined, {})).toMatchObject({
 			sleepMinutes: 0,
 			scale: 100,

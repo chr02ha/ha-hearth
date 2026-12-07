@@ -30,6 +30,8 @@ export interface ScreenOverrides {
 	presence_delay_minutes?: number;
 	/** What the screen shows while nobody is around. */
 	presence_view?: PresenceView;
+	/** Where this screen offers the star and the favorites page. */
+	favorites?: 'none' | 'mobile' | 'all';
 }
 
 export type PresenceView = 'black' | 'dim';
@@ -77,6 +79,10 @@ export function parseScreenOverrides(raw: string | null): ScreenOverrides {
 		presence_view:
 			stored.presence_view === 'black' || stored.presence_view === 'dim'
 				? stored.presence_view
+				: undefined,
+		favorites:
+			stored.favorites === 'none' || stored.favorites === 'mobile' || stored.favorites === 'all'
+				? stored.favorites
 				: undefined
 	};
 	return Object.fromEntries(Object.entries(overrides).filter(([, value]) => value !== undefined));

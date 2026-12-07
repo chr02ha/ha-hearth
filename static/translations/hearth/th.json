@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "ชิปบนการ์ดที่เริ่มเพลย์ลิสต์ อัลบั้ม ศิลปิน หรือเพลงด้วยการแตะครั้งเดียว ต้องใช้ SpotifyPlus เพื่อเลือกอุปกรณ์",
 	"hearth_show_active_count_in_header": "แสดงจำนวนที่ใช้งานอยู่ในส่วนหัว",
-	"hearth_show_favorites_page": "แสดงหน้ารายการโปรด",
-	"hearth_show_favorites_page_sub": "เอนทิตีที่ติดดาวในป๊อปอัป เป็นหน้าแรกที่ 900 px และแคบกว่า",
 	"hearth_show_more": "แสดงเพิ่มเติม",
 	"hearth_show_seconds": "แสดงวินาที",
 	"hearth_shown_while_the_switch_entity_reads": "แสดงเมื่อเอนทิตีสวิตช์เป็นกลางคืน แท็บนี้แสดงตัวอย่างธีมกลางคืน",

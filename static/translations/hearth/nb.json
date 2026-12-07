@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify-URI",
 	"hearth_shortcuts_hint": "Chips på kortet som starter en spilleliste, et album, en artist eller et spor med ett trykk. Krever SpotifyPlus for enhetsvalg.",
 	"hearth_show_active_count_in_header": "Vis antall aktive i toppteksten",
-	"hearth_show_favorites_page": "Vis favorittsiden",
-	"hearth_show_favorites_page_sub": "Entiteter med stjerne i popupen, som første side ved 900 px og smalere",
 	"hearth_show_more": "Vis mer",
 	"hearth_show_seconds": "Vis sekunder",
 	"hearth_shown_while_the_switch_entity_reads": "Vises mens bryterentiteten viser natt. Denne fanen forhåndsviser nattemaet.",

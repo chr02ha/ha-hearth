@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify-URI",
 	"hearth_shortcuts_hint": "Chips op de kaart die met een tik een afspeellijst, album, artiest of nummer starten. Vereist SpotifyPlus voor apparaatkeuze.",
 	"hearth_show_active_count_in_header": "Aantal actieve tonen in de kop",
-	"hearth_show_favorites_page": "Favorietenpagina tonen",
-	"hearth_show_favorites_page_sub": "Entiteiten die in hun pop-up een ster hebben, als eerste pagina bij 900 px en smaller",
 	"hearth_show_more": "Meer tonen",
 	"hearth_show_seconds": "Seconden tonen",
 	"hearth_shown_while_the_switch_entity_reads": "Getoond zolang de schakelaarentiteit nacht aangeeft. Dit tabblad toont een voorbeeld van het nachtthema.",

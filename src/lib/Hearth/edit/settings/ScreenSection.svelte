@@ -16,7 +16,8 @@
 		'presence_entity',
 		'presence_fade_seconds',
 		'presence_delay_minutes',
-		'presence_view'
+		'presence_view',
+		'favorites'
 	] as const satisfies readonly (keyof ScreenOverrides)[];
 </script>
 
@@ -28,7 +29,7 @@
 	import { sampleVibration } from '$lib/core/app/haptics';
 	import { screenOverrides, setScreenOverride } from '$lib/core/app/screen';
 	import { fill, lang } from '$lib/core/i18n';
-	import { RAIL_WIDTH } from '../../config';
+	import { RAIL_WIDTH, type FavoritesScope } from '../../config';
 	import {
 		hasUnsavedEdits,
 		hearthConfig,
@@ -39,10 +40,9 @@
 	import EntityField from '../EntityField.svelte';
 	import SelectField from '../SelectField.svelte';
 	import SettingsRow from '../SettingsRow.svelte';
-	import { sleepOptions, withCurrent, type Option } from '../options';
+	import { favoritesOptions, sleepOptions, withCurrent, type Option } from '../options';
 	import { zoomSupported } from '../../zoom';
 	import Switch from '../../Switch.svelte';
-	import { favorites, showFavoritesPage } from '../../favorites';
 	import { settingsGuard } from './guard';
 	import PresenceStatus from './PresenceStatus.svelte';
 	import SettingsSection from './SettingsSection.svelte';
@@ -192,6 +192,9 @@
 			? languages
 			: [...languages, { value: locale, label: languageName(locale) }]
 	);
+
+	let sharedFavorites = $derived(followed('favorites').favorites);
+	let favoritesChoices = $derived(favoritesOptions($lang));
 
 	let sharedKeepScreenOn = $derived(followed('keep_screen_on').keepScreenOn);
 	let sharedReduceMotion = $derived(!followed('reduce_motion').motion);
@@ -374,13 +377,19 @@
 		/>
 	</SettingsRow>
 	<SettingsRow
-		label={$lang('hearth_show_favorites_page')}
-		sub={$lang('hearth_show_favorites_page_sub')}
+		label={$lang('hearth_favorites')}
+		sub={$lang('hearth_favorites_sub')}
+		inherit={inherit(
+			'favorites',
+			favoritesChoices.find((option) => option.value === sharedFavorites)?.label ?? sharedFavorites
+		)}
 	>
-		<Switch
-			checked={$favorites.page}
-			label={$lang('hearth_show_favorites_page')}
-			onchange={showFavoritesPage}
+		<SelectField
+			inline
+			label={$lang('hearth_favorites')}
+			value={$screenOverrides.favorites ?? sharedFavorites}
+			options={favoritesChoices}
+			onchange={(value) => setScreenOverride('favorites', value as FavoritesScope)}
 		/>
 	</SettingsRow>
 	<SettingsRow

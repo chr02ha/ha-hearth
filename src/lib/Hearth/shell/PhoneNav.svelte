@@ -6,7 +6,7 @@
 	import { currentRoom, editor, goToPage, hearthConfig, hearthEditMode } from '../store';
 	import { searchAvailable } from '../visibility';
 	import { hiddenPages, navigablePages } from '../pages';
-	import { favoritesOpen, favoritesPageOffered } from '../favorites';
+	import { favoritesOpen, favoritesPageOffered, favoritesShown } from '../favorites';
 	import Icon from '../Icon.svelte';
 	import PhoneClock from './PhoneClock.svelte';
 	import { mediaQuery } from '$lib/ui/mediaQuery';
@@ -46,13 +46,13 @@
 		<PhoneClock />
 	{/if}
 	<div class="pages">
-		{#if $favoritesPageOffered && $narrow && !$hearthEditMode}
+		{#if $favoritesPageOffered}
 			<!-- this browser's own list, ahead of the shared pages -->
 			<button
 				type="button"
 				class="page pressable"
-				class:active={$favoritesOpen}
-				aria-current={$favoritesOpen ? 'page' : undefined}
+				class:active={$favoritesShown}
+				aria-current={$favoritesShown ? 'page' : undefined}
 				onclick={() => favoritesOpen.set(true)}
 			>
 				<Icon name="star" size={ICON.inline} />
@@ -63,9 +63,9 @@
 			<button
 				type="button"
 				class="page pressable"
-				class:active={$currentRoom === room.id && !$favoritesOpen}
+				class:active={$currentRoom === room.id && !$favoritesShown}
 				class:visibility-dimmed={$hearthEditMode && $hiddenPages.includes(room.id)}
-				aria-current={$currentRoom === room.id && !$favoritesOpen ? 'page' : undefined}
+				aria-current={$currentRoom === room.id && !$favoritesShown ? 'page' : undefined}
 				bind:this={pills[room.id]}
 				onclick={() => goToPage(room.id)}
 			>

@@ -55,6 +55,10 @@ describe('parseScreenOverrides', () => {
 		expect(parseScreenOverrides(JSON.stringify({ presence_fade_seconds: 61 }))).toEqual({});
 		expect(parseScreenOverrides(JSON.stringify({ screensaver_minutes: 0.3 }))).toEqual({});
 		expect(parseScreenOverrides(JSON.stringify({ presence_view: 'grey' }))).toEqual({});
+		expect(parseScreenOverrides(JSON.stringify({ favorites: 'off' }))).toEqual({});
+		expect(parseScreenOverrides(JSON.stringify({ favorites: 'all' }))).toEqual({
+			favorites: 'all'
+		});
 		expect(parseScreenOverrides(JSON.stringify({ screensaver_minutes: 0.5 }))).toEqual({
 			screensaver_minutes: 0.5
 		});

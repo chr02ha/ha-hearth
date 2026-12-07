@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI de Spotify",
 	"hearth_shortcuts_hint": "Pecetoj sur la karto, kiuj komencas ludliston, albumon, artiston aŭ kanton per unu frapeto. Postulas SpotifyPlus por elekto de aparato.",
 	"hearth_show_active_count_in_header": "Montri nombron de aktivaj en la kapo",
-	"hearth_show_favorites_page": "Montri paĝon de favoratoj",
-	"hearth_show_favorites_page_sub": "Entoj markitaj per stelo en ilia ŝprucfenestro, kiel la unua paĝo je 900 px kaj pli mallarĝe",
 	"hearth_show_more": "Montri pli",
 	"hearth_show_seconds": "Montri sekundojn",
 	"hearth_shown_while_the_switch_entity_reads": "Montrata dum la ŝaltila ento indikas nokton. Ĉi tiu langeto antaŭvidas la noktan etoson.",

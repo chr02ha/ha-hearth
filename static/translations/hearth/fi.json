@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify-URI",
 	"hearth_shortcuts_hint": "Kortin merkit, jotka käynnistävät soittolistan, albumin, artistin tai kappaleen yhdellä napautuksella. Laitteen valinta vaatii SpotifyPlusin.",
 	"hearth_show_active_count_in_header": "Näytä aktiivisten määrä otsikossa",
-	"hearth_show_favorites_page": "Näytä suosikkisivu",
-	"hearth_show_favorites_page_sub": "Ponnahdusikkunassa tähdellä merkityt entiteetit ensimmäisenä sivuna 900 px:ssä ja kapeammilla",
 	"hearth_show_more": "Näytä lisää",
 	"hearth_show_seconds": "Näytä sekunnit",
 	"hearth_shown_while_the_switch_entity_reads": "Näytetään, kun kytkinentiteetti ilmoittaa yön. Tämä välilehti esikatselee yöteemaa.",

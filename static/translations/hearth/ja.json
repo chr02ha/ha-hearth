@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "ワンタップでプレイリスト、アルバム、アーティスト、曲を再生するカード上のチップです。デバイスの選択には SpotifyPlus が必要です。",
 	"hearth_show_active_count_in_header": "ヘッダーにアクティブ数を表示",
-	"hearth_show_favorites_page": "お気に入りページを表示",
-	"hearth_show_favorites_page_sub": "ポップアップでスターを付けたエンティティを、900 px 以下で最初のページとして表示します",
 	"hearth_show_more": "さらに表示",
 	"hearth_show_seconds": "秒を表示",
 	"hearth_shown_while_the_switch_entity_reads": "切り替えエンティティが夜を示している間に表示されます。このタブでは夜のテーマをプレビューします。",
