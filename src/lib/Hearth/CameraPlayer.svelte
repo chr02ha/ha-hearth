@@ -23,10 +23,8 @@
 	let attempt = $state(0);
 	let refreshed = $state(0);
 	let pictureSize = $state<{ entity: string; width: number; height: number }>();
-	const aspectRatio = $derived(
-		fit === 'contain' && pictureSize?.entity === entity
-			? `${pictureSize.width} / ${pictureSize.height}`
-			: undefined
+	const shape = $derived(
+		fit === 'contain' && pictureSize?.entity === entity ? pictureSize : undefined
 	);
 
 	function measure(width: number, height: number) {
@@ -67,7 +65,8 @@
 <div
 	class="player"
 	class:contain={fit === 'contain'}
-	style:aspect-ratio={aspectRatio}
+	style:aspect-ratio={shape ? `${shape.width} / ${shape.height}` : undefined}
+	style:--camera-ratio={shape ? shape.width / shape.height : undefined}
 	data-no-swipe
 >
 	{#if poster && !playing}
@@ -115,8 +114,18 @@
 		height: 100%;
 		object-fit: cover;
 	}
+	/*
+	 * As wide as the room allows in the picture's own shape: the width limit,
+	 * or the width the picture has at the height limit, whichever is less.
+	 */
 	.contain {
-		max-height: 70dvh;
+		width: min(
+			var(--camera-max-width, 100%),
+			var(--camera-max-height, calc(70 * var(--h-dvh))) * var(--camera-ratio, 1.7778)
+		);
+		margin-inline: auto;
+		border-radius: var(--h-radius-sm);
+		overflow: hidden;
 	}
 	.contain img,
 	.contain video {

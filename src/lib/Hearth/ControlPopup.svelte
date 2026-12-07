@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ICON } from './iconSizes';
 	import { lang } from '$lib/core/i18n';
-	import { entityActiveFor, states } from '$lib/core/ha/entities';
+	import { entityActiveFor, getDomain, states } from '$lib/core/ha/entities';
 	import { closePopup, popup } from './store';
 	import { layer } from '$lib/ui/layers';
 	import { controlOverrides, pendingEntities } from '$lib/core/ha/commands';
@@ -46,6 +46,10 @@
 
 	let power = $derived($popup ? powerFor($popup) : null);
 	let starred = $derived($popup ? $favorites.entities.includes($popup.entity) : false);
+	// a camera picture is the point of its sheet, so that sheet grows with it
+	let wide = $derived(
+		$popup?.kind === 'detail' && !$popup.readonly && getDomain($popup.entity) === 'camera'
+	);
 
 	// a drag that starts on a slider and ends over the backdrop is not a backdrop tap
 	let pressStartedOnBackdrop = false;
@@ -68,7 +72,7 @@
 			<!-- the media sheet is full-bleed art with its own chrome -->
 			<MediaPopup entity={$popup.entity} name={$popup.name} />
 		{:else}
-			<div class="sheet" role="dialog" aria-modal="true" aria-label={$popup.name}>
+			<div class="sheet" class:wide role="dialog" aria-modal="true" aria-label={$popup.name}>
 				<div class="header">
 					<div class="icon-tile">
 						<Icon
@@ -146,6 +150,24 @@
 		box-shadow: var(--h-shadow-layer);
 	}
 
+	/*
+	 * The sheet wraps the picture, which sizes itself to the room these two
+	 * limits leave: the screen less the sheet's own padding and header.
+	 */
+	.sheet.wide {
+		--camera-max-width: min(1280px, calc(100 * var(--h-vw) - 78px));
+		--camera-max-height: calc(100 * var(--h-dvh) - 172px);
+		width: fit-content;
+		min-width: min(440px, 100%);
+		max-width: 100%;
+	}
+
+	/* text under the picture wraps to the sheet and never widens it */
+	.sheet.wide :global(.detail > :not(.frame)) {
+		width: 0;
+		min-width: 100%;
+	}
+
 	.header {
 		display: flex;
 		align-items: center;
@@ -210,6 +232,12 @@
 			border-radius: var(--h-radius-xl) var(--h-radius-xl) 0 0;
 			border-bottom: 0;
 			padding: 22px 20px calc(24px + var(--h-safe-bottom));
+		}
+
+		.sheet.wide {
+			--camera-max-width: 100%;
+			--camera-max-height: calc(100 * var(--h-dvh) - 158px - var(--h-safe-bottom));
+			width: 100%;
 		}
 	}
 </style>

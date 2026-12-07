@@ -318,4 +318,26 @@ describe('DetailPopup', () => {
 		expect(screen.getByText('device_class')).toBeTruthy();
 		expect(screen.getByText('door')).toBeTruthy();
 	});
+
+	it('never lists a stream token among the attributes', async () => {
+		states.set({
+			'camera.door': hassEntity('camera.door', 'idle', { access_token: 'secret', brand: 'Acme' })
+		});
+		// read-only, the sheet has no picture and keeps its attributes
+		render(DetailPopup, { entity: 'camera.door', readonly: true });
+		await fireEvent.click(screen.getByRole('button', { name: /Attributes/ }));
+		expect(screen.getByText('brand')).toBeTruthy();
+		expect(screen.queryByText('access_token')).toBeNull();
+		expect(screen.queryByText('secret')).toBeNull();
+	});
+
+	it('gives a camera its picture without attributes or entity id under it', async () => {
+		states.set({
+			'camera.door': hassEntity('camera.door', 'idle', { brand: 'Acme' })
+		});
+		const { container } = render(DetailPopup, { entity: 'camera.door' });
+		await waitFor(() => expect(container.querySelector('.player')).toBeTruthy());
+		expect(screen.queryByRole('button', { name: /Attributes/ })).toBeNull();
+		expect(screen.queryByText('camera.door')).toBeNull();
+	});
 });
