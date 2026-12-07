@@ -10,6 +10,7 @@ import { gaugeCard } from './cards/gauge';
 import { headerCard } from './cards/header';
 import { iframeCard } from './cards/iframe';
 import { imageCard } from './cards/image';
+import { floorplanCard } from './cards/floorplan';
 import { mediaCard } from './cards/media';
 import { scenesCard } from './cards/scenes';
 import { temperatureCard } from './cards/temperature';
@@ -27,6 +28,7 @@ export const CARD_DEFINITIONS = [
 	headerCard,
 	iframeCard,
 	imageCard,
+	floorplanCard,
 	mediaCard,
 	scenesCard,
 	temperatureCard,
