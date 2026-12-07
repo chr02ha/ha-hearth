@@ -8,6 +8,7 @@
 		'pixel_shift',
 		'scale',
 		'mobile_scale',
+		'rail_width',
 		'locale',
 		'reduce_motion',
 		'haptics',
@@ -27,6 +28,7 @@
 	import { sampleVibration } from '$lib/core/app/haptics';
 	import { screenOverrides, setScreenOverride } from '$lib/core/app/screen';
 	import { fill, lang } from '$lib/core/i18n';
+	import { RAIL_WIDTH } from '../../config';
 	import {
 		hasUnsavedEdits,
 		hearthConfig,
@@ -112,7 +114,10 @@
 		);
 	}
 
-	function setNumber(key: 'screensaver_minutes' | 'scale' | 'mobile_scale', value: string) {
+	function setNumber(
+		key: 'screensaver_minutes' | 'scale' | 'mobile_scale' | 'rail_width',
+		value: string
+	) {
 		setScreenOverride(key, Number(value));
 	}
 
@@ -163,6 +168,21 @@
 	let mobileFollowed = $derived(followed('mobile_scale'));
 	let mobileShown = $derived(mobileFollowed.mobileScale ?? mobileFollowed.scale);
 	let mobileScale = $derived(String($screenOverrides.mobile_scale ?? mobileShown));
+
+	const pixels = (value: number) => `${value} px`;
+	const RAIL_WIDTHS = Array.from(
+		{ length: (RAIL_WIDTH.max - RAIL_WIDTH.min) / 20 + 1 },
+		(_, index) => RAIL_WIDTH.min + index * 20
+	);
+	let sharedRailWidth = $derived(followed('rail_width').railWidth);
+	let railWidth = $derived(String($screenOverrides.rail_width ?? sharedRailWidth));
+	let railWidthOptions = $derived(
+		withCurrent(
+			RAIL_WIDTHS.map((width) => ({ value: String(width), label: pixels(width) })),
+			railWidth,
+			$lang
+		)
+	);
 
 	let sharedLocale = $derived(followed('locale').locale);
 	let locale = $derived($screenOverrides.locale ?? sharedLocale);
@@ -319,6 +339,19 @@
 			value={mobileScale}
 			options={scaleOptions(mobileScale)}
 			onchange={(value) => setNumber('mobile_scale', value)}
+		/>
+	</SettingsRow>
+	<SettingsRow
+		label={$lang('hearth_sidebar_width')}
+		sub={$lang('hearth_sidebar_width_sub')}
+		inherit={inherit('rail_width', pixels(sharedRailWidth))}
+	>
+		<SelectField
+			inline
+			label={$lang('hearth_sidebar_width')}
+			value={railWidth}
+			options={railWidthOptions}
+			onchange={(value) => setNumber('rail_width', value)}
 		/>
 	</SettingsRow>
 	<SettingsRow label={$lang('language')} inherit={inherit('locale', languageName(sharedLocale))}>

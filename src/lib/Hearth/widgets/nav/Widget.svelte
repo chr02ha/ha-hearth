@@ -113,6 +113,9 @@
 	}
 
 	.nav-name {
+		min-width: 0;
+		/* a page name of one long word breaks instead of leaving the sidebar */
+		overflow-wrap: anywhere;
 		font-size: var(--h-type-emphasis);
 		font-weight: 500;
 	}

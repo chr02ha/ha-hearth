@@ -157,6 +157,9 @@ export function phoneHeader(
 	};
 }
 
+/** Bounds of `rail_width` in px; the narrowest is what the clock and weather widgets still fit. */
+export const RAIL_WIDTH = { min: 240, max: 400, fallback: 300, step: 10 } as const;
+
 export function railPositionOf(config: Pick<HearthConfig, 'rail_position'>): RailPosition {
 	return config.rail_position ?? 'left';
 }

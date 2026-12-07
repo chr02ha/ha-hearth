@@ -33,6 +33,7 @@ describe('resolveScreenSettings', () => {
 			presenceDim: false,
 			scale: 110,
 			mobileScale: 80,
+			railWidth: 300,
 			locale: 'de',
 			motion: true,
 			haptics: true
@@ -65,6 +66,13 @@ describe('resolveScreenSettings', () => {
 			locale: 'pl',
 			haptics: false
 		});
+	});
+
+	it('takes the sidebar width from this screen before the dashboard', () => {
+		expect(resolveScreenSettings({ rail_width: 260 }, undefined, {}).railWidth).toBe(260);
+		expect(
+			resolveScreenSettings({ rail_width: 260 }, undefined, { rail_width: 340 }).railWidth
+		).toBe(340);
 	});
 
 	it('uses a screen scale on narrow widths too unless that has its own', () => {

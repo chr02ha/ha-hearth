@@ -10,6 +10,7 @@ import {
 	isTileUrl,
 	PHOTO_SECONDS,
 	RADAR_ZOOM,
+	RAIL_WIDTH,
 	usesMedia,
 	WEEKDAYS,
 	type Weekday
@@ -634,6 +635,7 @@ export const RootSettingsSchema = v.looseObject({
 	mobile_padding_y: optionalNumberAtLeast(0),
 	scale: optionalNumberInRange(50, 200),
 	mobile_scale: optionalNumberInRange(50, 200),
+	rail_width: optionalNumberInRange(RAIL_WIDTH.min, RAIL_WIDTH.max),
 	alert_chimes: AlertChimesSchema,
 	greeting: v.optional(
 		v.object({

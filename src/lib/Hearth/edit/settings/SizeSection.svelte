@@ -6,6 +6,7 @@
 		'scale',
 		'padding_x',
 		'padding_y',
+		'rail_width',
 		'mobile_scale',
 		'mobile_padding_x',
 		'mobile_padding_y'
@@ -17,6 +18,7 @@
 	import { integerFromInput } from '../numbers';
 	import { lang } from '$lib/core/i18n';
 	import { screenOverrides } from '$lib/core/app/screen';
+	import { RAIL_WIDTH } from '../../config';
 	import { hearthConfig, updateConfig } from '../../store';
 	import SettingsRow from '../SettingsRow.svelte';
 	import { zoomSupported } from '../../zoom';
@@ -30,6 +32,7 @@
 	let mobilePaddingY = $derived($hearthConfig.mobile_padding_y ?? paddingY);
 	let scale = $derived($hearthConfig.scale ?? 100);
 	let mobileScale = $derived($hearthConfig.mobile_scale ?? scale);
+	let railWidth = $derived($hearthConfig.rail_width ?? RAIL_WIDTH.fallback);
 
 	type PaddingKey = 'padding_x' | 'padding_y' | 'mobile_padding_x' | 'mobile_padding_y';
 
@@ -55,6 +58,18 @@
 		);
 	}
 
+	function setRailWidth(value: string, shown: number) {
+		const pixels = integerFromInput(value);
+		storeStepper(
+			'rail_width',
+			Number.isFinite(pixels)
+				? Math.min(RAIL_WIDTH.max, Math.max(RAIL_WIDTH.min, pixels))
+				: undefined,
+			RAIL_WIDTH.fallback,
+			shown
+		);
+	}
+
 	/**
 	 * Undefined clears the key. Tablet rows drop their default; mobile rows keep
 	 * any value, since even the default overrides a different tablet value. A
@@ -62,7 +77,7 @@
 	 * typed value lands on the number it already shows.
 	 */
 	function storeStepper(
-		key: PaddingKey | ScaleKey,
+		key: PaddingKey | ScaleKey | 'rail_width',
 		next: number | undefined,
 		fallback: number,
 		shown: number
@@ -146,7 +161,22 @@
 			label: 'hearth_top_bottom_padding',
 			decrease: 'hearth_decrease_top_bottom_padding',
 			increase: 'hearth_increase_top_bottom_padding'
-		})
+		}),
+		{
+			label: 'hearth_sidebar_width',
+			decrease: 'hearth_decrease_sidebar_width',
+			increase: 'hearth_increase_sidebar_width',
+			sub:
+				$screenOverrides.rail_width === undefined
+					? 'hearth_sidebar_width_sub'
+					: 'hearth_this_screen_uses_its_own',
+			value: railWidth,
+			step: RAIL_WIDTH.step,
+			min: RAIL_WIDTH.min,
+			max: RAIL_WIDTH.max,
+			unit: 'px',
+			set: (input: string) => setRailWidth(input, railWidth)
+		}
 	]);
 
 	// mobile rows follow the wide ones; their hint reads "instead of the values above"

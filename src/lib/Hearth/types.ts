@@ -513,6 +513,8 @@ export interface HearthConfig {
 	/** Whole-interface zoom in percent, 50 to 200; the mobile value applies on phone-width screens. */
 	scale?: number;
 	mobile_scale?: number;
+	/** Width of a sidebar column in px, 240 to 400; unset is 300. The interface scale applies on top. */
+	rail_width?: number;
 	alerts?: AlertRule[];
 	alert_chimes?: AlertChimes;
 	greeting?: PresenceGreeting;

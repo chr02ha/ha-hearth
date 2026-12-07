@@ -45,7 +45,7 @@
 	);
 </script>
 
-<div>
+<div class="reading" class:seconds={show_seconds}>
 	<div class="clock">
 		{#if time.period && time.periodFirst}<span class="period">{time.period}</span>{/if}
 		<span>{time.digits}</span>
@@ -89,6 +89,18 @@
 		font-size: var(--h-type-body);
 		color: var(--h-text-5);
 		margin-top: 2px;
+	}
+
+	/* see breakpoints.ts: only a sidebar column gets narrow enough for the
+	   time with seconds to outgrow it, so there it follows the column */
+	@media (min-width: 901px) {
+		.reading {
+			container-type: inline-size;
+		}
+
+		.seconds .clock {
+			font-size: min(var(--h-type-clock), 27cqi); /* literal ok: share of the sidebar width */
+		}
 	}
 
 	/* see breakpoints.ts */

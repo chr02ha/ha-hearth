@@ -21,6 +21,7 @@ import {
 	isTileUrl,
 	PHOTO_SECONDS,
 	RADAR_ZOOM,
+	RAIL_WIDTH,
 	resizeCardColumns,
 	uniqueId,
 	withoutMedia
@@ -447,6 +448,12 @@ function normalizeScale(raw: unknown): number | undefined {
 	return Math.min(200, Math.max(50, Math.round(raw)));
 }
 
+function normalizeRailWidth(raw: unknown): number | undefined {
+	if (typeof raw !== 'number' || !Number.isFinite(raw)) return undefined;
+	const width = Math.min(RAIL_WIDTH.max, Math.max(RAIL_WIDTH.min, Math.round(raw)));
+	return width === RAIL_WIDTH.fallback ? undefined : width;
+}
+
 // an unquoted PIN arrives from YAML as a number, which has lost any leading
 // zero; the issue checker asks for quotes, and until then there is no PIN
 function normalizePin(raw: unknown): string | undefined {
@@ -564,6 +571,7 @@ export function normalizeHearthConfig(raw: unknown): HearthConfig {
 		'mobile_padding_y',
 		'scale',
 		'mobile_scale',
+		'rail_width',
 		'alerts',
 		'alert_chimes',
 		'greeting'
@@ -643,6 +651,7 @@ export function normalizeHearthConfig(raw: unknown): HearthConfig {
 		mobile_padding_y: normalizeWholeNumber(config.mobile_padding_y, 0),
 		scale: normalizeScale(config.scale),
 		mobile_scale: normalizeScale(config.mobile_scale),
+		rail_width: normalizeRailWidth(config.rail_width),
 		alerts: normalizeAlertRules(config.alerts),
 		alert_chimes: normalizeAlertChimes(config.alert_chimes),
 		greeting: normalizeGreeting(config.greeting)

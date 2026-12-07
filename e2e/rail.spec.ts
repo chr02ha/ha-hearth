@@ -141,7 +141,7 @@ test('the settings sheet switches the layout live', async ({ page }) => {
 	await page.getByRole('button', { name: 'Edit Hearth configuration' }).click();
 	await page.getByRole('button', { name: 'Settings' }).click();
 	const sheet = page.getByRole('dialog', { name: 'Settings' });
-	const select = sheet.getByLabel('Sidebar');
+	const select = sheet.getByLabel('Sidebar', { exact: true });
 	await expect(select).toHaveValue('left');
 
 	await select.selectOption('none');
@@ -206,7 +206,10 @@ test('the position and a widget side survive a save and reload', async ({ page }
 	await open(page);
 	await page.getByRole('button', { name: 'Edit Hearth configuration' }).click();
 	await page.getByRole('button', { name: 'Settings' }).click();
-	await page.getByRole('dialog', { name: 'Settings' }).getByLabel('Sidebar').selectOption('both');
+	await page
+		.getByRole('dialog', { name: 'Settings' })
+		.getByLabel('Sidebar', { exact: true })
+		.selectOption('both');
 	await page.keyboard.press('Escape');
 
 	const rails = page.locator('.rail-scroll');
@@ -233,7 +236,9 @@ test('a widget keeps its side through a switch to one rail and back', async ({ p
 	await open(page);
 	await page.getByRole('button', { name: 'Edit Hearth configuration' }).click();
 	await page.getByRole('button', { name: 'Settings' }).click();
-	const select = page.getByRole('dialog', { name: 'Settings' }).getByLabel('Sidebar');
+	const select = page
+		.getByRole('dialog', { name: 'Settings' })
+		.getByLabel('Sidebar', { exact: true });
 	await select.selectOption('left');
 	const rails = page.locator('.rail-scroll');
 	await expect(rails).toHaveCount(1);
