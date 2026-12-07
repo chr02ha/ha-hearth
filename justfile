@@ -13,11 +13,11 @@ backup-hearth:
 translations-check *args:
     node scripts/check-translations.mjs {{args}}
 
-translations-missing locale *args:
-    node scripts/translations-missing.mjs {{locale}} {{args}}
+translations-missing *args:
+    node scripts/translations-missing.mjs {{args}}
 
-translations-apply locale file:
-    node scripts/translations-apply.mjs {{locale}} {{file}}
+translations-apply *args:
+    node scripts/translations-apply.mjs {{args}}
 
 hooks:
     git config core.hooksPath .githooks

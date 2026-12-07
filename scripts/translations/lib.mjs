@@ -238,6 +238,67 @@ export function pendingKeys(english, translated, hashes) {
 	);
 }
 
+/** @param {string} text */
+const words = (text) => text.toLowerCase().match(/\p{L}{3,}/gu) ?? [];
+
+/**
+ * The keys whose English text is closest to the pending texts, best first,
+ * so a translator can reuse the wording a locale already has. A shared word
+ * counts for more the fewer strings use it, and a short string made up of
+ * shared words ranks above a long one that only mentions them.
+ * @param {Strings} english @param {Strings} pending @param {number} [limit]
+ * @returns {string[]}
+ */
+export function relatedKeys(english, pending, limit = 12) {
+	/** @type {Map<string, number>} */
+	const uses = new Map();
+	for (const text of Object.values(english)) {
+		for (const word of new Set(words(text))) uses.set(word, (uses.get(word) ?? 0) + 1);
+	}
+	const wanted = new Set(Object.values(pending).flatMap(words));
+	return Object.entries(english)
+		.filter(([key]) => !Object.hasOwn(pending, key))
+		.map(([key, text]) => {
+			const distinct = [...new Set(words(text))];
+			const shared = distinct.filter((word) => wanted.has(word));
+			const weight = shared.reduce((sum, word) => sum + 1 / (uses.get(word) ?? 1), 0);
+			return { key, score: distinct.length ? weight / distinct.length : 0 };
+		})
+		.filter((entry) => entry.score > 0)
+		.sort((a, b) => b.score - a.score || (a.key < b.key ? -1 : 1))
+		.slice(0, limit)
+		.map((entry) => entry.key);
+}
+
+/**
+ * English text to each locale's existing translation of it, for the given
+ * keys. A locale that has not translated a key is left out of its entry.
+ * @param {Strings} english @param {string[]} keys
+ * @param {Record<string, Strings>} translatedByLocale
+ * @returns {Record<string, Strings>}
+ */
+export function glossary(english, keys, translatedByLocale) {
+	/** @type {Record<string, Strings>} */
+	const terms = {};
+	for (const key of keys) {
+		/** @type {Strings} */
+		const entry = {};
+		for (const [locale, translated] of Object.entries(translatedByLocale)) {
+			const value = own(translated, key);
+			if (typeof value === 'string' && value.trim() !== '') entry[locale] = value;
+		}
+		if (Object.keys(entry).length) terms[english[key]] = entry;
+	}
+	return terms;
+}
+
+/**
+ * A regional variant of English, where text identical to English is the
+ * expected translation.
+ * @param {string} locale
+ */
+export const isEnglishVariant = (locale) => locale.startsWith('en-');
+
 /**
  * Merges filled-in translations into a locale and records the English each
  * one was made from. Nothing is merged when any entry is unusable. A value
