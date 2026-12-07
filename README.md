@@ -41,7 +41,7 @@ Hearth is pre-1.0. The configuration format and features can still change betwee
 
 ### Cards
 
-- Cards for entities, headers, sensors, gauges, charts, climate, media, now playing, vacuums, cameras, images, scenes, to-do lists, days since a date, templates and web pages.
+- Cards for entities, headers, sensors, gauges, charts, climate, media, now playing, vacuums, cameras, images, interactive floor plans, scenes, to-do lists, days since a date, templates and web pages.
 - Camera playback over WebRTC or HLS, with a still image as fallback.
 - Tap and hold actions on entity tiles.
 - Home Assistant templates in a card or widget of their own and in tile text.
@@ -54,7 +54,7 @@ Hearth is pre-1.0. The configuration format and features can still change betwee
 
 ## Not supported yet
 
-Hearth has no picture-elements card (an image with entity overlays), no calendar editing, no map of tracked devices and no energy distribution view.
+Hearth has no calendar editing, no map of tracked devices and no energy distribution view.
 
 ## Install
 

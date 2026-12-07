@@ -304,6 +304,20 @@ type OverviewCardVariant =
 	| { id: string; type: 'camera'; entity?: string; title?: string; stream?: boolean }
 	// integration-provided still images, including native Roborock floor maps
 	| { id: string; type: 'image'; entity?: string; title?: string }
+	// a static floor-plan image with normalized, touch-friendly entity hotspots
+	| {
+			id: string;
+			type: 'floorplan';
+			title?: string;
+			floors?: {
+				name?: string;
+				image?: string;
+				hotspots?: { entity: string; x: number; y: number; label?: string; icon?: string }[];
+			}[];
+			/** Accepted on old documents and converted to a one-item floors list. */
+			image?: string;
+			hotspots?: { entity: string; x: number; y: number; label?: string; icon?: string }[];
+	  }
 	| { id: string; type: 'climate'; entity?: string; title?: string }
 	// `bar` renders the persistent scene row: equal-width tiles, active one lit
 	| { id: string; type: 'scenes'; title?: string; style?: 'chips' | 'bar'; scenes: SceneRef[] }

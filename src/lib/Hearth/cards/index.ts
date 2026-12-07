@@ -13,6 +13,7 @@ import { gaugeCard } from './gauge/descriptor';
 import { headerCard } from './header/descriptor';
 import { iframeCard } from './iframe/descriptor';
 import { imageCard } from './image/descriptor';
+import { floorplanCard } from './floorplan/descriptor';
 import { mediaCard } from './media/descriptor';
 import { scenesCard } from './scenes/descriptor';
 import { temperatureCard } from './temperature/descriptor';
@@ -38,6 +39,7 @@ const REGISTERED = [
 	conditionalMediaCard,
 	cameraCard,
 	imageCard,
+	floorplanCard,
 	iframeCard
 ] as const;
 

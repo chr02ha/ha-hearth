@@ -60,6 +60,38 @@ A page header and a header card show readings at the top right. Pick them under 
 
 Hearth scales uploaded images to at most 2560 px on the long edge and re-encodes them in the browser, which also removes photo location data. GIFs are stored unchanged. Files go to `hearth-images/` and are referenced as `hearth-images/<file>`. The server accepts PNG, JPEG, GIF, WebP and AVIF up to 15 MB.
 
+### Floor plans
+
+Use one `floorplan` card for the Plan page and put each floor in its `floors` list. Add hotspots as YAML rows with the entity id and `x`/`y` percentages measured from the top-left corner. The card shows a touch-friendly floor selector when there is more than one floor. Each hotspot is an accessible touch target and uses Hearth's standard entity action (including the usual Home Assistant details sheet where a toggle is not available). Image paths can refer to files uploaded under `hearth-images/`.
+
+```yaml
+- id: floor-plans
+  type: floorplan
+  title: Planul casei
+  floors:
+    - name: Parter
+      image: hearth-images/parter.png
+      hotspots:
+        - entity: light.kitchen
+          x: 42
+          y: 58
+          label: Bucătărie
+          icon: lightbulb
+        - entity: switch.hall_lamp
+          x: 73
+          y: 31
+          label: Hol
+    - name: Etaj
+      image: hearth-images/etaj.png
+      hotspots:
+        - entity: light.bedroom
+          x: 68
+          y: 41
+          label: Dormitor
+```
+
+Coordinates are percentages from 0 to 100. The card validates their bounds and exposes all hotspot entity ids to the MCP schema. Older single-image cards using `image` and `hotspots` load as a one-floor list. For a photo-led Ambient page, use a separate page with its own `background_image` and a sparse set of clock, weather and essential status widgets/cards; the background and page theme are already page-specific, so no additional ambient-only renderer is needed.
+
 ## Environment variables
 
 | Variable          | Default | Purpose                                                                                         |
