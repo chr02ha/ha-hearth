@@ -152,11 +152,11 @@
 
 	/*
 	 * The sheet wraps the picture, which sizes itself to the room these two
-	 * limits leave: the screen less the sheet's own padding, header and footer.
+	 * limits leave: the screen less the sheet's own padding and header.
 	 */
 	.sheet.wide {
 		--camera-max-width: min(1280px, calc(100 * var(--h-vw) - 78px));
-		--camera-max-height: calc(100 * var(--h-dvh) - 240px);
+		--camera-max-height: calc(100 * var(--h-dvh) - 172px);
 		width: fit-content;
 		min-width: min(440px, 100%);
 		max-width: 100%;
@@ -236,7 +236,7 @@
 
 		.sheet.wide {
 			--camera-max-width: 100%;
-			--camera-max-height: calc(100 * var(--h-dvh) - 226px - var(--h-safe-bottom));
+			--camera-max-height: calc(100 * var(--h-dvh) - 158px - var(--h-safe-bottom));
 			width: 100%;
 		}
 	}

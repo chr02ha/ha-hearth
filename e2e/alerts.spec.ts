@@ -285,8 +285,10 @@ test('a camera popup is as large as the screen allows', async ({ page, request }
 test('a camera popup fits an upright picture by its height', async ({ page, request }) => {
 	const upright = await openCameraPopup(page, request, { width: 300, height: 400 });
 	expect(upright.box.bottom - upright.box.top).toBeGreaterThan(upright.viewport.height - 60);
-	// the sheet keeps its usual width around a narrow picture
-	expect(Math.round(upright.box.right - upright.box.left)).toBe(440);
+	// the sheet never gets narrower than its usual width
+	const width = upright.box.right - upright.box.left;
+	expect(width).toBeGreaterThanOrEqual(440);
+	expect(width).toBeLessThan(upright.player.width + 60);
 });
 
 test('a camera popup on a narrow screen stays a bottom sheet', async ({ page, request }) => {

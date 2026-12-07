@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { lang } from '$lib/core/i18n';
-	import { states, sensorNumber } from '$lib/core/ha/entities';
+	import { getDomain, states, sensorNumber } from '$lib/core/ha/entities';
 	import type { SliderUpdateMode } from '$lib/core/app/configuration';
 	import StateLogic from '$lib/ui/StateLogic.svelte';
 	import { detailLoader } from './details';
@@ -21,7 +21,9 @@
 		'entity_picture',
 		'attribution',
 		'editable',
-		'id'
+		'id',
+		// a camera's stream token, which lets whoever reads it watch the camera
+		'access_token'
 	]);
 
 	let stateObj = $derived($states?.[entity]);
@@ -34,6 +36,8 @@
 		Object.entries(stateObj?.attributes ?? {}).filter(([key]) => !HIDDEN.has(key))
 	);
 	let showAttributes = $state(false);
+	// a camera's sheet is its picture, which gets the room the footer would take
+	let footer = $derived(!loader || getDomain(entity) !== 'camera');
 
 	function format(value: unknown): string {
 		if (typeof value === 'string') return value;
@@ -64,7 +68,7 @@
 		<div class="note">{$lang('hearth_no_controls')}</div>
 	{/if}
 
-	{#if attributes.length}
+	{#if footer && attributes.length}
 		<button
 			type="button"
 			class="attributes-toggle"
@@ -85,7 +89,9 @@
 			</dl>
 		{/if}
 	{/if}
-	<div class="entity-id">{entity}</div>
+	{#if footer}
+		<div class="entity-id">{entity}</div>
+	{/if}
 </div>
 
 <style>
