@@ -219,6 +219,7 @@
 		`:root { ${STRUCTURE_CSS} ` +
 			`--h-pad-x: ${Math.max(0, $hearthConfig.padding_x ?? 0)}px; ` +
 			`--h-pad-y: ${Math.max(0, $hearthConfig.padding_y ?? 0)}px; ` +
+			`--h-rail-width: ${$screenSettings.railWidth}px; ` +
 			`--h-zoom: ${zoomSupported ? $screenSettings.scale / 100 : 1}; zoom: var(--h-zoom); ${VIEWPORT_CSS} } ` +
 			`${VIEWPORT_DYNAMIC_CSS} ${DRAG_GHOST_CSS} ${mobileCss} ${reducedMotionCss}`
 	);

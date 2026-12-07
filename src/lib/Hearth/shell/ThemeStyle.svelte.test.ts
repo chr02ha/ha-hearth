@@ -80,6 +80,12 @@ describe('ThemeStyle scale output', () => {
 		expect(css).toContain('@media (max-width: 900px) { :root { --h-pad-x: 0px; --h-zoom: 0.8; } }');
 	});
 
+	it('sets the sidebar width, 300px while the dashboard names none', () => {
+		expect(renderCss({})).toContain('--h-rail-width: 300px;');
+		document.head.replaceChildren();
+		expect(renderCss({ rail_width: 240 })).toContain('--h-rail-width: 240px;');
+	});
+
 	it('stays at 100% where standardized zoom is missing', () => {
 		zoom.zoomSupported = false;
 		const css = renderCss({ scale: 150, mobile_scale: 80 });

@@ -1104,6 +1104,24 @@ describe('mobile padding overrides', () => {
 	});
 });
 
+describe('sidebar width', () => {
+	it('rounds and clamps into 240-400 and drops the default', () => {
+		const width = (rail_width: unknown) =>
+			normalizeHearthConfig({ rail: [], rooms: [], rail_width }).rail_width;
+		expect(width(180)).toBe(240);
+		expect(width(259.6)).toBe(260);
+		expect(width(900)).toBe(400);
+		expect(width(300)).toBeUndefined();
+		expect(width('wide')).toBeUndefined();
+	});
+
+	it('reports a value out of range', () => {
+		expect(hearthConfigIssues({ rail: [], rooms: [], rail_width: 120 })).toContain(
+			'rail_width must be 240 to 400'
+		);
+	});
+});
+
 describe('interface scale', () => {
 	it('rounds and clamps into 50-200', () => {
 		const config = normalizeHearthConfig({

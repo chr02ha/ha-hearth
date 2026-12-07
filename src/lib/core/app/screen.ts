@@ -15,6 +15,8 @@ export interface ScreenOverrides {
 	/** Interface scale in percent, 50 to 200. */
 	scale?: number;
 	mobile_scale?: number;
+	/** Width of a sidebar column in px, 240 to 400. */
+	rail_width?: number;
 	locale?: string;
 	reduce_motion?: boolean;
 	haptics?: boolean;
@@ -60,6 +62,7 @@ export function parseScreenOverrides(raw: string | null): ScreenOverrides {
 		screensaver_minutes: quarters(stored.screensaver_minutes, 1440),
 		scale: whole(stored.scale, 50, 200),
 		mobile_scale: whole(stored.mobile_scale, 50, 200),
+		rail_width: whole(stored.rail_width, 240, 400),
 		locale:
 			typeof stored.locale === 'string' && LOCALE.test(stored.locale) ? stored.locale : undefined,
 		reduce_motion: flag(stored.reduce_motion),

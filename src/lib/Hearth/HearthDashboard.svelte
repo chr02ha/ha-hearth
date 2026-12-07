@@ -706,7 +706,7 @@
 
 	.layout {
 		display: grid;
-		grid-template-columns: 300px 1fr;
+		grid-template-columns: var(--h-rail-width) 1fr;
 		gap: 32px;
 		/* a phone held sideways can be wider than the fold (see breakpoints.ts),
 		   so the wide layout keeps clear of a landscape notch too */
@@ -734,11 +734,11 @@
 	}
 
 	.layout[data-rail='right'] {
-		grid-template-columns: 1fr 300px;
+		grid-template-columns: 1fr var(--h-rail-width);
 	}
 
 	.layout[data-rail='both'] {
-		grid-template-columns: 300px 1fr 300px;
+		grid-template-columns: var(--h-rail-width) 1fr var(--h-rail-width);
 	}
 
 	/* no rail: the page switcher sits over the page instead */

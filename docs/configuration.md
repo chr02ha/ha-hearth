@@ -137,6 +137,7 @@ The This screen section of Settings keeps these per browser, in local storage:
 - Sleep screen turns on, including Off.
 - Presence sensor, a `binary_sensor` such as an occupancy or motion sensor near the screen. While it reads off, the screen shows plain black with every pixel off, for OLED panels. When it turns on, the sleep screen comes back until the next tap, or the dashboard when the sleep screen is off. A screen woken by a tap while the sensor still reads off goes black again after a minute without use. With Nobody around after set, a screen touched within the last minute when the wait ends also goes black a minute after the last use. A `sleep` action while nobody is around keeps the screen black or dimmed, and the sleep screen shows once someone arrives; a preview always shows it. An alert card or an edit session keeps it from going black, and a sensor that is unavailable or unknown leaves the screen as it is. Nobody around after waits until the sensor has read off for 1 to 15 minutes, counted from when it last changed in Home Assistant, which helps with motion sensors that clear while someone sits still. While nobody is around shows either black or the sleep screen dimmed to a third of its brightness; dimmed keeps OLED pixels lit. Presence fade sets how long going black and coming back take, 2 seconds by default; Instant switches at once. A tap still wakes the screen right away, and with reduced motion both changes are instant. Under the sensor field, a line says what it reads now and when the screen changes.
 - Interface scale, and the scale at 900 px and narrower.
+- Sidebar width, see [interface scale, padding and sidebar width](#interface-scale-padding-and-sidebar-width).
 - Language, reduce motion and touch feedback.
 - Mute alert sounds; see [alerts](alerts.md#sounds).
 - Show favorites page, see [favorites](#favorites).
@@ -249,11 +250,13 @@ On a wide screen with the sidebar hidden, page buttons run along the top of the 
 
 The star in an entity's popup adds it to this browser's favorites. At 900 px and narrower, a Favorites button leads the page strip while the list has entities, and opens a page with a tile for each. The list is kept in local storage, not in `hearth.yaml`, so every phone has its own. With swipe between pages on phones turned on, it is the first page a swipe reaches. Edit favorites on the page lists them with a remove button each, and the page offers to remove favorites Home Assistant no longer has. The star is in the media popup too. This screen > Show favorites page hides the page without clearing the list. The page is not shown in edit mode.
 
-## Interface scale and padding
+## Interface scale, padding and sidebar width
 
 Settings > Size and spacing sets the interface scale (`scale` in `hearth.yaml`, 50 to 200 percent) and the side and top/bottom padding (`padding_x`, `padding_y`). The rows under Screens 900 px and narrower (`mobile_scale`, `mobile_padding_x`, `mobile_padding_y`) apply at 900 px wide and below. While one of them is unset, those screens use the main value. A screen can override both scales under This screen.
 
 The scale is a CSS `zoom` on the page and needs Chromium 128 or Firefox 126. Older browsers stay at 100%, and Settings says so. Layout breakpoints follow the physical screen, not the scaled one, so a large scale on a narrow tablet keeps the wide layout in less room.
+
+Sidebar width (`rail_width`, 240 to 400 px, 300 when unset) sets how wide a sidebar is on screens wider than 900 px; with a sidebar on both sides, each one takes it. The interface scale multiplies it: 240 px at 125% covers 300 px of the screen. A narrower sidebar leaves more room for the page on a small tablet. A screen can override it under This screen.
 
 ## Theme schedule
 
