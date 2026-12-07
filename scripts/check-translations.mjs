@@ -167,7 +167,7 @@ for (const locale of options.locale ? [options.locale] : locales) {
 console.log(`Translation check: ${errors} error(s), ${warnings} warning(s).`);
 if (errors) {
 	console.log(
-		'Fill a locale with `just translations-missing <locale>` and `just translations-apply`.'
+		'Fill every locale with `just translations-missing --all` and `just translations-apply --all`.'
 	);
 	process.exitCode = 1;
 }
