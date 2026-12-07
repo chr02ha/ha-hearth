@@ -1,5 +1,5 @@
 import { derived, get, readable, writable } from 'svelte/store';
-import { screenOverrides, setScreenOverride } from '$lib/core/app/screen';
+import { screenOverrides, setScreenOverride, storedScreenOverrides } from '$lib/core/app/screen';
 import { mediaQuery } from '$lib/ui/mediaQuery';
 import { FOLD_QUERY } from './breakpoints';
 import { screenSettings } from './screen';
@@ -61,7 +61,8 @@ function load(): Favorites {
 	if (pageOff) {
 		// the old switch becomes this screen's own choice, unless it has made one since
 		if (get(screenOverrides).favorites === undefined) setScreenOverride('favorites', 'none');
-		save({ entities });
+		// a full storage can refuse the new choice; the old switch then stays for the next load
+		if (storedScreenOverrides().favorites !== undefined) save({ entities });
 	}
 	return { entities };
 }
@@ -120,3 +121,11 @@ const leave = (stay: unknown) => {
 currentRoom.subscribe(() => leave(false));
 hearthEditMode.subscribe((editing) => leave(!editing));
 favorites.subscribe(($favorites) => leave($favorites.entities.length));
+
+/**
+ * Leaves the page once this screen stops offering it, so it does not come
+ * back by itself when a setting or the width brings the offer back. The
+ * dashboard runs this while mounted; at import it would ask for media
+ * queries before a window exists.
+ */
+export const leaveWithdrawnFavorites = () => favoritesPageOffered.subscribe(leave);

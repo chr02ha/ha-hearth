@@ -35,7 +35,7 @@ Hearth is pre-1.0. The configuration format and features can still change betwee
 
 - Layouts for tablets, phones and desktops, with optional swiping between pages.
 - A sidebar holds widgets: clocks, weather, page navigation, calendars, energy, timers, notifications and others. Place it on the left, the right or both sides, or hide it.
-- Favorites: star entities in their popup to get a page of them on your phone.
+- Favorites: star entities in their popup to get a page of them, on phones, on every screen or not at all.
 - Search across pages and entities. Any entity opens a sheet with its controls or its state and attributes, and numeric readings show their history.
 - Translated into the languages Home Assistant supports.
 

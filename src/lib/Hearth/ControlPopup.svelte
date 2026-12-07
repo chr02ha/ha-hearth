@@ -158,16 +158,32 @@
 	 */
 	.sheet.wide {
 		--camera-max-width: min(1280px, calc(100 * var(--h-vw) - 78px));
-		--camera-max-height: calc(100 * var(--h-dvh) - 172px);
+		--camera-max-height: calc(100 * var(--h-dvh) - 180px);
 		width: fit-content;
 		min-width: min(440px, 100%);
 		max-width: 100%;
 	}
 
-	/* text under the picture wraps to the sheet and never widens it */
+	/*
+	 * Only the picture sets the sheet's width and height: the header and the
+	 * state line take the width it gives them, on one line each.
+	 */
+	.sheet.wide .header,
 	.sheet.wide :global(.detail > :not(.frame)) {
 		width: 0;
 		min-width: 100%;
+	}
+
+	.sheet.wide .titles {
+		min-width: 0;
+	}
+
+	.sheet.wide .name,
+	.sheet.wide .sub,
+	.sheet.wide :global(.state-line) {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	.header {
@@ -238,7 +254,7 @@
 
 		.sheet.wide {
 			--camera-max-width: 100%;
-			--camera-max-height: calc(100 * var(--h-dvh) - 158px - var(--h-safe-bottom));
+			--camera-max-height: calc(100 * var(--h-dvh) - 170px - var(--h-safe-bottom));
 			width: 100%;
 		}
 	}

@@ -128,16 +128,44 @@ describe('favorites', () => {
 		});
 	});
 
-	it('is not shown in edit mode or once the screen stops offering it', async () => {
+	it('is not shown once the screen stops offering it, and stays away when offered again', async () => {
 		stubWidth(true);
-		const { favoritesOpen, favoritesShown, setScreenOverride, toggleFavorite } =
-			await freshModules();
+		const {
+			favoritesOpen,
+			favoritesShown,
+			leaveWithdrawnFavorites,
+			setScreenOverride,
+			toggleFavorite
+		} = await freshModules();
+		const stop = leaveWithdrawnFavorites();
 		toggleFavorite('light.desk');
 		favoritesOpen.set(true);
 		expect(get(favoritesShown)).toBe(true);
 
 		setScreenOverride('favorites', 'none');
 		expect(get(favoritesShown)).toBe(false);
+
+		setScreenOverride('favorites', 'mobile');
+		expect(get(favoritesShown)).toBe(false);
+		stop();
+	});
+
+	it('keeps the old switch when storage refuses the choice that replaces it', async () => {
+		stubWidth(true);
+		const legacy = JSON.stringify({ entities: ['light.desk'], page: false });
+		const written: Record<string, string> = {};
+		vi.stubGlobal('localStorage', {
+			getItem: (key: string) => (key === 'hearthFavorites' ? legacy : null),
+			setItem: (key: string, value: string) => {
+				if (key === 'hearthScreen') throw new Error('quota');
+				written[key] = value;
+			},
+			removeItem: () => {}
+		});
+		const { favoritesPageOffered } = await freshModules();
+		// off for this session, and still off after a reload
+		expect(get(favoritesPageOffered)).toBe(false);
+		expect(written.hearthFavorites).toBeUndefined();
 	});
 
 	it('works for the session when storage throws', async () => {

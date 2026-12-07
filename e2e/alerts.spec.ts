@@ -219,7 +219,8 @@ test('an alert without a tag is named by its multi-word title', async ({ page, r
 async function openCameraPopup(
 	page: Page,
 	request: APIRequestContext,
-	picture: { width: number; height: number }
+	picture: { width: number; height: number },
+	name = 'Front camera'
 ) {
 	await page.route('**/camera-picture.svg*', (route) =>
 		route.fulfill({
@@ -230,11 +231,11 @@ async function openCameraPopup(
 	await request.post(`${FAKE_HASS}/_test/state`, {
 		data: {
 			entity_id: 'camera.front',
-			attributes: { entity_picture: '/camera-picture.svg', brand: 'Acme' }
+			attributes: { entity_picture: '/camera-picture.svg', brand: 'Acme', friendly_name: name }
 		}
 	});
 	await fire(request, { action: 'open_popup', entity: 'camera.front' });
-	const sheet = page.getByRole('dialog', { name: 'Front camera' });
+	const sheet = page.getByRole('dialog', { name });
 	await expect(sheet).toBeVisible();
 	const player = sheet.locator('.player');
 	const shape = Math.round((picture.width / picture.height) * 100) / 100;
@@ -289,6 +290,23 @@ test('a camera popup fits an upright picture by its height', async ({ page, requ
 	const width = upright.box.right - upright.box.left;
 	expect(width).toBeGreaterThanOrEqual(440);
 	expect(width).toBeLessThan(upright.player.width + 60);
+});
+
+test('a long camera name does not widen the sheet past the picture', async ({ page, request }) => {
+	const name = 'Front door camera above the garage, facing the street and the driveway';
+	const named = await openCameraPopup(page, request, { width: 300, height: 400 }, name);
+	expect(named.box.right - named.box.left).toBeLessThan(named.player.width + 60);
+});
+
+test('a camera popup on a short narrow screen fits the picture to the height left', async ({
+	page,
+	request
+}) => {
+	await page.setViewportSize({ width: 880, height: 400 });
+	const short = await openCameraPopup(page, request, { width: 1920, height: 1080 });
+	expect(short.box.right - short.box.left).toBe(880);
+	expect(short.player.width).toBeLessThan(800);
+	expect(short.box.bottom - short.box.top).toBeGreaterThan(400 - 24 - 40);
 });
 
 test('a camera popup on a narrow screen stays a bottom sheet', async ({ page, request }) => {

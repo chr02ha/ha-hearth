@@ -88,7 +88,8 @@ export function parseScreenOverrides(raw: string | null): ScreenOverrides {
 	return Object.fromEntries(Object.entries(overrides).filter(([, value]) => value !== undefined));
 }
 
-function load(): ScreenOverrides {
+/** What this browser has stored, which a full or blocked storage can leave behind the live store. */
+export function storedScreenOverrides(): ScreenOverrides {
 	try {
 		return parseScreenOverrides(localStorage.getItem(STORAGE_KEY));
 	} catch {
@@ -97,7 +98,7 @@ function load(): ScreenOverrides {
 	}
 }
 
-export const screenOverrides = writable<ScreenOverrides>(load());
+export const screenOverrides = writable<ScreenOverrides>(storedScreenOverrides());
 
 /** Sets one override, or clears it with undefined so the shared value applies again. */
 export function setScreenOverride<K extends keyof ScreenOverrides>(
