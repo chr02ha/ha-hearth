@@ -97,6 +97,8 @@
 <style>
 	.state-line {
 		margin-top: 6px;
+		/* fixed, so a camera sheet can count on its height whatever the font */
+		line-height: 1.4;
 		font-size: var(--h-type-emphasis);
 		color: var(--h-text-3);
 	}

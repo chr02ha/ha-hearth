@@ -252,11 +252,11 @@ The star in an entity's popup adds it to this browser's favorites, and a Favorit
 
 Settings > Layout and navigation > Favorites (`favorites` in `hearth.yaml`) sets where the star and the page are offered:
 
-| Value    | Offered                                                     |
-| -------- | ----------------------------------------------------------- |
-| `mobile` | At 900 px and narrower. This is the default.                |
-| `all`    | On every screen; wide screens list the page in the sidebar. |
-| `none`   | Nowhere. Lists already starred are kept.                    |
+| Value    | Offered                                                                                             |
+| -------- | --------------------------------------------------------------------------------------------------- |
+| `mobile` | At 900 px and narrower. This is the default.                                                        |
+| `all`    | On every screen; wide screens list the page in the sidebar, or in the top page buttons without one. |
+| `none`   | Nowhere. Lists already starred are kept.                                                            |
 
 A screen can pick its own under This screen. The Favorites entry shows while the list has entities. With swipe between pages turned on, it is the first page a swipe reaches. Edit favorites on the page lists them with a remove button each, and the page offers to remove favorites Home Assistant no longer has. The star is in the media popup too. The page is not shown in edit mode.
 

@@ -66,7 +66,12 @@
 	import { layerDepth } from '$lib/ui/layers';
 	import { neighborRoom, swipeNav, type SwipeDirection } from './swipeNav';
 	import { loadEditBar, loadEditorHost } from './editLoader';
-	import { favoritesOpen, favoritesPageOffered, favoritesShown } from './favorites';
+	import {
+		favoritesOpen,
+		favoritesPageOffered,
+		favoritesShown,
+		leaveWithdrawnFavorites
+	} from './favorites';
 
 	let showSearch = $state(false);
 
@@ -370,6 +375,8 @@
 		if ($iconMotionPaused) root.dataset.tileMotion = 'paused';
 		else delete root.dataset.tileMotion;
 	});
+
+	onMount(leaveWithdrawnFavorites);
 
 	onMount(() => {
 		const params = new URLSearchParams(location.search);
