@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.13.0] - 2026-12-07
+
+### Added
+
+- Set the sidebar width under Settings > Size and spacing, from 240 to 400 px, with an override per screen under This screen ([#82](https://github.com/knowald/ha-hearth/pull/82))
+
+### Fixed
+
+- Keep the controls of the climate and temperature cards inside the card in a narrow column ([#81](https://github.com/knowald/ha-hearth/pull/81))
+- Fit the sidebar clock with seconds into a narrow sidebar ([#82](https://github.com/knowald/ha-hearth/pull/82))
+
 ## [0.12.2] - 2026-12-06
 
 ### Fixed
@@ -377,6 +388,7 @@
 
 - Make blur work everywhere in the application
 
+[0.13.0]: https://github.com/knowald/ha-hearth/releases/tag/0.13.0
 [0.12.2]: https://github.com/knowald/ha-hearth/releases/tag/0.12.2
 [0.12.1]: https://github.com/knowald/ha-hearth/releases/tag/0.12.1
 [0.12.0]: https://github.com/knowald/ha-hearth/releases/tag/0.12.0

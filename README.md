@@ -74,7 +74,7 @@ The repository also offers Hearth (beta) and Hearth (edge); see the [app channel
 
 ### Docker
 
-Prebuilt images are published to `ghcr.io/knowald/ha-hearth`. Use `latest` for stable releases, a version such as `0.12.2` to pin one, `beta` for prereleases or `edge` for the development branch:
+Prebuilt images are published to `ghcr.io/knowald/ha-hearth`. Use `latest` for stable releases, a version such as `0.13.0` to pin one, `beta` for prereleases or `edge` for the development branch:
 
 ```sh
 docker run -d --name hearth --restart unless-stopped \
