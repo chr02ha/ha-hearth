@@ -180,6 +180,9 @@
 
 	.readout {
 		display: flex;
+		/* the stepper cannot shrink: in a narrow column the target drops under
+		   the current reading instead of leaving the card */
+		flex-wrap: wrap;
 		gap: 14px;
 		margin-top: 16px;
 	}

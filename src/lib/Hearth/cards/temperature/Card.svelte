@@ -199,6 +199,9 @@
 
 	.top {
 		display: flex;
+		/* the thermostat pill cannot shrink: it drops under the reading when
+		   the two do not fit side by side */
+		flex-wrap: wrap;
 		align-items: flex-start;
 		justify-content: space-between;
 		gap: 12px;
