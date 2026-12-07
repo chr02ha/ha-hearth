@@ -8,7 +8,7 @@ import { selectedLanguage, translation } from '$lib/core/i18n';
 import { MOTION } from '$lib/core/theme';
 import { mediaQuery } from '$lib/ui/mediaQuery';
 import { swallowNextClick } from '$lib/ui/gestures';
-import { RAIL_WIDTH, type HearthConfig } from './config';
+import { RAIL_WIDTH, type FavoritesScope, type HearthConfig } from './config';
 import { hearthConfig } from './store';
 
 export const PRESENCE_FADE_SECONDS = 2;
@@ -30,6 +30,7 @@ export interface ScreenSettings {
 	mobileScale?: number;
 	/** Width of a sidebar column in px, before the scale. */
 	railWidth: number;
+	favorites: FavoritesScope;
 	locale: string;
 	motion: boolean;
 	haptics: boolean;
@@ -43,7 +44,7 @@ export interface ScreenSettings {
 export function resolveScreenSettings(
 	hearth: Pick<
 		HearthConfig,
-		'keep_screen_on' | 'screensaver_minutes' | 'scale' | 'mobile_scale' | 'rail_width'
+		'keep_screen_on' | 'screensaver_minutes' | 'scale' | 'mobile_scale' | 'rail_width' | 'favorites'
 	>,
 	shared: Configuration | undefined,
 	overrides: ScreenOverrides,
@@ -61,6 +62,7 @@ export function resolveScreenSettings(
 		// a scale picked for this screen is meant for it at any width
 		mobileScale: overrides.mobile_scale ?? overrides.scale ?? hearth.mobile_scale,
 		railWidth: overrides.rail_width ?? hearth.rail_width ?? RAIL_WIDTH.fallback,
+		favorites: overrides.favorites ?? hearth.favorites ?? 'mobile',
 		locale: overrides.locale ?? (shared?.locale || 'en'),
 		motion: overrides.reduce_motion === undefined ? sharedMotion : !overrides.reduce_motion,
 		haptics: overrides.haptics ?? shared?.haptics === true

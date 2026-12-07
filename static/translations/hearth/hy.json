@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "Քարտի վրայի չիպեր, որոնք մեկ հպումով սկսում են նվագացանկ, ալբոմ, կատարող կամ երգ։ Սարք ընտրելու համար պետք է SpotifyPlus։",
 	"hearth_show_active_count_in_header": "Ցուցադրել ակտիվների քանակը վերնագրում",
-	"hearth_show_favorites_page": "Ցուցադրել ընտրյալների էջը",
-	"hearth_show_favorites_page_sub": "Իրենց թռուցիկում աստղանիշով նշված սուբյեկտները՝ որպես առաջին էջ 900 px և ավելի նեղ դեպքում",
 	"hearth_show_more": "Ցուցադրել ավելին",
 	"hearth_show_seconds": "Ցուցադրել վայրկյանները",
 	"hearth_shown_while_the_switch_entity_reads": "Ցուցադրվում է, երբ անջատիչի սուբյեկտը ցույց է տալիս գիշեր։ Այս ներդիրը նախադիտում է գիշերային թեման։",

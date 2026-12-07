@@ -24,6 +24,15 @@ export function withCurrent(
 	return [...options, { value, label: fill(lang('hearth_custom_value'), { value: shown }) }];
 }
 
+/** Where the star and the favorites page are offered, see FavoritesScope. */
+export function favoritesOptions(lang: Translate): Option[] {
+	return [
+		{ value: 'none', label: lang('off') },
+		{ value: 'mobile', label: lang('hearth_screens_900_px_and_narrower') },
+		{ value: 'all', label: lang('hearth_all_screens') }
+	];
+}
+
 /** Sleep screen delays in minutes, down to a quarter; 0 is off. */
 export function sleepOptions(lang: Translate): Option[] {
 	return [

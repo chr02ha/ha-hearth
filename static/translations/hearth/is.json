@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "Flögur á spjaldinu sem ræsa spilunarlista, plötu, flytjanda eða lag með einum smelli. Þarf SpotifyPlus til að velja tæki.",
 	"hearth_show_active_count_in_header": "Sýna fjölda virkra í haus",
-	"hearth_show_favorites_page": "Sýna eftirlætissíðu",
-	"hearth_show_favorites_page_sub": "Einingar merktar með stjörnu í sprettglugganum, sem fyrsta síða við 900 px og mjórra",
 	"hearth_show_more": "Sýna meira",
 	"hearth_show_seconds": "Sýna sekúndur",
 	"hearth_shown_while_the_switch_entity_reads": "Sýnt meðan rofaeiningin sýnir nótt. Þessi flipi forskoðar næturþemað.",

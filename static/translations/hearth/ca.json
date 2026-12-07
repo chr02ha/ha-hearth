@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI de Spotify",
 	"hearth_shortcuts_hint": "Xips a la targeta que inicien una llista de reproducció, un àlbum, un artista o una pista amb un toc. Cal SpotifyPlus per triar el dispositiu.",
 	"hearth_show_active_count_in_header": "Mostra el nombre d'actius a la capçalera",
-	"hearth_show_favorites_page": "Mostra la pàgina de preferits",
-	"hearth_show_favorites_page_sub": "Entitats marcades amb una estrella a la seva finestra, com a primera pàgina a 900 px o menys",
 	"hearth_show_more": "Mostra'n més",
 	"hearth_show_seconds": "Mostra els segons",
 	"hearth_shown_while_the_switch_entity_reads": "Es mostra mentre l'entitat commutadora indica nit. Aquesta pestanya previsualitza el tema de nit.",

@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "Chips on the card that start a playlist, album, artist or track in one tap. Needs SpotifyPlus for device selection.",
 	"hearth_show_active_count_in_header": "Show active count in header",
-	"hearth_show_favorites_page": "Show favourites page",
-	"hearth_show_favorites_page_sub": "Entities starred in their popup, as the first page at 900 px and narrower",
 	"hearth_show_more": "Show more",
 	"hearth_show_seconds": "Show seconds",
 	"hearth_shown_while_the_switch_entity_reads": "Shown while the switch entity reads night. This tab previews the night theme.",

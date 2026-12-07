@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "A kártyán lévő chipek, amelyek egy érintéssel lejátszási listát, albumot, előadót vagy számot indítanak. Az eszközválasztáshoz SpotifyPlus szükséges.",
 	"hearth_show_active_count_in_header": "Aktív darabszám mutatása a fejlécben",
-	"hearth_show_favorites_page": "Kedvencek oldal mutatása",
-	"hearth_show_favorites_page_sub": "A felugró ablakukban csillaggal jelölt entitások, első oldalként 900 px és keskenyebb esetén",
 	"hearth_show_more": "Több mutatása",
 	"hearth_show_seconds": "Másodpercek mutatása",
 	"hearth_shown_while_the_switch_entity_reads": "Akkor látszik, amikor a kapcsoló entitás éjszakát jelez. Ez a lap az éjszakai témát mutatja elő.",

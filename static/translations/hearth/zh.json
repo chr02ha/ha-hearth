@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "卡片上的标签，一键即可播放播放列表、专辑、艺术家或曲目。选择设备需要 SpotifyPlus。",
 	"hearth_show_active_count_in_header": "在标题中显示活动数量",
-	"hearth_show_favorites_page": "显示收藏页面",
-	"hearth_show_favorites_page_sub": "在弹窗中加星标的实体，作为宽度 900 px 及以下时的第一个页面",
 	"hearth_show_more": "显示更多",
 	"hearth_show_seconds": "显示秒",
 	"hearth_shown_while_the_switch_entity_reads": "开关实体显示为夜间时使用。此标签页预览夜间主题。",

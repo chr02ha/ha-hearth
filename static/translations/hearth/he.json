@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI של Spotify",
 	"hearth_shortcuts_hint": "שבבים בכרטיס שמתחילים רשימת השמעה, אלבום, אמן או רצועה בלחיצה אחת. דורש SpotifyPlus לבחירת התקן.",
 	"hearth_show_active_count_in_header": "הצגת מספר הפעילים בכותרת",
-	"hearth_show_favorites_page": "הצגת עמוד מועדפים",
-	"hearth_show_favorites_page_sub": "ישויות שסומנו בכוכב בחלון שלהן, כעמוד הראשון ב-900 פיקסלים ופחות",
 	"hearth_show_more": "הצגת עוד",
 	"hearth_show_seconds": "הצגת שניות",
 	"hearth_shown_while_the_switch_entity_reads": "מוצג כשישות המתג מציינת לילה. הלשונית הזו מציגה תצוגה מקדימה של ערכת הלילה.",

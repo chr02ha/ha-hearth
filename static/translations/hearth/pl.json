@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI Spotify",
 	"hearth_shortcuts_hint": "Chipy na karcie, które jednym dotknięciem uruchamiają playlistę, album, wykonawcę lub utwór. Wybór urządzenia wymaga SpotifyPlus.",
 	"hearth_show_active_count_in_header": "Pokaż liczbę aktywnych w nagłówku",
-	"hearth_show_favorites_page": "Pokaż stronę ulubionych",
-	"hearth_show_favorites_page_sub": "Encje oznaczone gwiazdką w swoim okienku, jako pierwsza strona przy 900 px i węższych",
 	"hearth_show_more": "Pokaż więcej",
 	"hearth_show_seconds": "Pokaż sekundy",
 	"hearth_shown_while_the_switch_entity_reads": "Wyświetlany, gdy encja przełącznika wskazuje noc. Ta karta pokazuje podgląd motywu nocnego.",

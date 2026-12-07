@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify-URI",
 	"hearth_shortcuts_hint": "Chips op der Kaart, déi mat engem Tipp eng Playlist, en Album, e Kënschtler oder en Titel starten. Brauch SpotifyPlus fir d'Apparatauswiel.",
 	"hearth_show_active_count_in_header": "Zuel vun den aktiven an der Kopfzeil weisen",
-	"hearth_show_favorites_page": "Favoritesäit weisen",
-	"hearth_show_favorites_page_sub": "Entitéiten, déi an hirem Popup mat engem Stär markéiert sinn, als éischt Säit bei 900 px a méi schmuel",
 	"hearth_show_more": "Méi weisen",
 	"hearth_show_seconds": "Sekonne weisen",
 	"hearth_shown_while_the_switch_entity_reads": "Gëtt gewisen, wärend d'Schalter-Entitéit night liest. Dësen Tab weist d'Nuechtthema als Virschau.",

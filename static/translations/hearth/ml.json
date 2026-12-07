@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "ഒറ്റ ടാപ്പിൽ പ്ലേലിസ്റ്റ്, ആൽബം, ആർട്ടിസ്റ്റ് അല്ലെങ്കിൽ ട്രാക്ക് തുടങ്ങുന്ന കാർഡിലെ ചിപ്പുകൾ. ഉപകരണം തിരഞ്ഞെടുക്കാൻ SpotifyPlus ആവശ്യമാണ്.",
 	"hearth_show_active_count_in_header": "ഹെഡറിൽ സജീവമായവയുടെ എണ്ണം കാണിക്കുക",
-	"hearth_show_favorites_page": "പ്രിയപ്പെട്ടവയുടെ പേജ് കാണിക്കുക",
-	"hearth_show_favorites_page_sub": "പോപ്പ്അപ്പിൽ നക്ഷത്രം ഇട്ട എന്റിറ്റികൾ, 900 px-ലും അതിൽ കുറഞ്ഞ വീതിയിലും ആദ്യ പേജായി",
 	"hearth_show_more": "കൂടുതൽ കാണിക്കുക",
 	"hearth_show_seconds": "സെക്കൻഡുകൾ കാണിക്കുക",
 	"hearth_shown_while_the_switch_entity_reads": "സ്വിച്ച് എന്റിറ്റി രാത്രി എന്ന് കാണിക്കുമ്പോൾ ദൃശ്യമാകും. ഈ ടാബ് രാത്രി തീം പ്രിവ്യൂ ചെയ്യുന്നു.",

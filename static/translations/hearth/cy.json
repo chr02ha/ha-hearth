@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI Spotify",
 	"hearth_shortcuts_hint": "Sglodion ar y cerdyn sy'n dechrau rhestr chwarae, albwm, artist neu drac gydag un tap. Mae angen SpotifyPlus i ddewis dyfais.",
 	"hearth_show_active_count_in_header": "Dangos y cyfrif gweithredol yn y pennawd",
-	"hearth_show_favorites_page": "Dangos tudalen ffefrynnau",
-	"hearth_show_favorites_page_sub": "Endidau â seren yn eu ffenestr, fel y dudalen gyntaf ar 900 px ac yn gulach",
 	"hearth_show_more": "Dangos mwy",
 	"hearth_show_seconds": "Dangos eiliadau",
 	"hearth_shown_while_the_switch_entity_reads": "Yn cael ei dangos tra bo'r endid switsh yn darllen nos. Mae'r tab hwn yn rhagweld y thema nos.",

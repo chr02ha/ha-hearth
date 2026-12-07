@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "Các nhãn trên thẻ bắt đầu một danh sách phát, album, nghệ sĩ hoặc bài hát chỉ với một chạm. Cần SpotifyPlus để chọn thiết bị.",
 	"hearth_show_active_count_in_header": "Hiện số lượng đang hoạt động ở tiêu đề",
-	"hearth_show_favorites_page": "Hiện trang yêu thích",
-	"hearth_show_favorites_page_sub": "Các thực thể được gắn sao trong cửa sổ của chúng, làm trang đầu tiên ở 900 px trở xuống",
 	"hearth_show_more": "Hiện thêm",
 	"hearth_show_seconds": "Hiện giây",
 	"hearth_shown_while_the_switch_entity_reads": "Hiển thị khi thực thể công tắc báo ban đêm. Tab này xem trước chủ đề ban đêm.",

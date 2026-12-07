@@ -629,6 +629,7 @@ export const RootSettingsSchema = v.looseObject({
 	swipe_navigation_mobile: OptionalFlag,
 	swipe_navigation_desktop: OptionalFlag,
 	phone_clock: OptionalFlag,
+	favorites: v.optional(v.picklist(['none', 'mobile', 'all'], 'must be none, mobile or all')),
 	padding_x: optionalNumberAtLeast(0),
 	padding_y: optionalNumberAtLeast(0),
 	mobile_padding_x: optionalNumberAtLeast(0),

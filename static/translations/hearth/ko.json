@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "한 번 탭으로 재생 목록, 앨범, 아티스트, 트랙을 재생하는 카드 위의 칩입니다. 기기 선택에는 SpotifyPlus가 필요합니다.",
 	"hearth_show_active_count_in_header": "헤더에 활성 개수 표시",
-	"hearth_show_favorites_page": "즐겨찾기 페이지 표시",
-	"hearth_show_favorites_page_sub": "팝업에서 별표한 구성요소를 900 px 이하에서 첫 페이지로 표시합니다",
 	"hearth_show_more": "더 보기",
 	"hearth_show_seconds": "초 표시",
 	"hearth_shown_while_the_switch_entity_reads": "전환 구성요소가 밤을 나타내는 동안 표시됩니다. 이 탭은 밤 테마를 미리 보여 줍니다.",

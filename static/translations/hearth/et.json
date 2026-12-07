@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "Kaardil olevad märgid, mis käivitavad esitusloendi, albumi, esitaja või loo ühe puudutusega. Seadme valimiseks on vaja SpotifyPlusi.",
 	"hearth_show_active_count_in_header": "Näita päises aktiivsete arvu",
-	"hearth_show_favorites_page": "Näita lemmikute lehte",
-	"hearth_show_favorites_page_sub": "Hüpikaknas tärniga märgitud olemid, esimese lehena 900 px ja kitsamate puhul",
 	"hearth_show_more": "Näita rohkem",
 	"hearth_show_seconds": "Näita sekundeid",
 	"hearth_shown_while_the_switch_entity_reads": "Kuvatakse, kui lülitiolem näitab ööd. See vaheleht eelvaatab ööteemat.",

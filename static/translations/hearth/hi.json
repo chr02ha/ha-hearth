@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "कार्ड पर चिप्स जो एक टैप में प्लेलिस्ट, एल्बम, कलाकार या ट्रैक शुरू करते हैं। डिवाइस चुनने के लिए SpotifyPlus चाहिए।",
 	"hearth_show_active_count_in_header": "हेडर में सक्रिय संख्या दिखाएं",
-	"hearth_show_favorites_page": "पसंदीदा पेज दिखाएं",
-	"hearth_show_favorites_page_sub": "अपने पॉपअप में स्टार की गई एंटिटी, 900 px और उससे संकरी पर पहले पेज के रूप में",
 	"hearth_show_more": "और दिखाएं",
 	"hearth_show_seconds": "सेकंड दिखाएं",
 	"hearth_shown_while_the_switch_entity_reads": "जब स्विच एंटिटी रात बताती है तब दिखाई जाती है। यह टैब रात की थीम का पूर्वावलोकन दिखाता है।",

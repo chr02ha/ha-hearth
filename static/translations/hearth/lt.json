@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "Kortelės žymos, kurios vienu palietimu paleidžia grojaraštį, albumą, atlikėją ar takelį. Įrenginio pasirinkimui reikia SpotifyPlus.",
 	"hearth_show_active_count_in_header": "Rodyti aktyvių skaičių antraštėje",
-	"hearth_show_favorites_page": "Rodyti mėgstamiausių puslapį",
-	"hearth_show_favorites_page_sub": "Subjektai, pažymėti žvaigždute iššokančiajame lange, kaip pirmas puslapis esant 900 px ir siauriau",
 	"hearth_show_more": "Rodyti daugiau",
 	"hearth_show_seconds": "Rodyti sekundes",
 	"hearth_shown_while_the_switch_entity_reads": "Rodoma, kol perjungimo subjektas rodo naktį. Šis skirtukas peržiūri naktinę temą.",

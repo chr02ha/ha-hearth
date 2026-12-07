@@ -140,10 +140,10 @@ The This screen section of Settings keeps these per browser, in local storage:
 - Sidebar width, see [interface scale, padding and sidebar width](#interface-scale-padding-and-sidebar-width).
 - Language, reduce motion and touch feedback.
 - Mute alert sounds; see [alerts](alerts.md#sounds).
-- Show favorites page, see [favorites](#favorites).
+- Favorites, see [favorites](#favorites).
 - Log out, which clears the Home Assistant session in this browser.
 
-Each row except Device name, Presence sensor, Pixel shifting and Show favorites page starts with a Dashboard tag: it shows the shared value from `hearth.yaml` or `configuration.yaml` and follows it until you pick another one. A row with a value of its own is tagged This screen, and Reset to dashboard under its label goes back to the shared value. A scale picked here also applies at 900 px and narrower unless that row has a value of its own; that row is then tagged Interface scale. Clearing site data, or a kiosk browser that wipes storage, returns the screen to the shared values.
+Each row except Device name, Presence sensor and Pixel shifting starts with a Dashboard tag: it shows the shared value from `hearth.yaml` or `configuration.yaml` and follows it until you pick another one. A row with a value of its own is tagged This screen, and Reset to dashboard under its label goes back to the shared value. A scale picked here also applies at 900 px and narrower unless that row has a value of its own; that row is then tagged Interface scale. Clearing site data, or a kiosk browser that wipes storage, returns the screen to the shared values.
 
 Outside edit mode, the button next to Edit Hearth configuration opens Settings with only this section. With `?menu=false` both buttons are hidden; press and hold the bottom-left corner of the screen for 2 seconds instead. The corner works only with `?menu=false`, since the buttons sit there otherwise. In edit mode it is the first section of Settings.
 
@@ -248,7 +248,17 @@ On a wide screen with the sidebar hidden, page buttons run along the top of the 
 
 ## Favorites
 
-The star in an entity's popup adds it to this browser's favorites. At 900 px and narrower, a Favorites button leads the page strip while the list has entities, and opens a page with a tile for each. The list is kept in local storage, not in `hearth.yaml`, so every phone has its own. With swipe between pages on phones turned on, it is the first page a swipe reaches. Edit favorites on the page lists them with a remove button each, and the page offers to remove favorites Home Assistant no longer has. The star is in the media popup too. This screen > Show favorites page hides the page without clearing the list. The page is not shown in edit mode.
+The star in an entity's popup adds it to this browser's favorites, and a Favorites entry ahead of the pages opens a page with a tile for each. The list is kept in local storage, not in `hearth.yaml`, so every browser has its own.
+
+Settings > Layout and navigation > Favorites (`favorites` in `hearth.yaml`) sets where the star and the page are offered:
+
+| Value    | Offered                                                     |
+| -------- | ----------------------------------------------------------- |
+| `mobile` | At 900 px and narrower. This is the default.                |
+| `all`    | On every screen; wide screens list the page in the sidebar. |
+| `none`   | Nowhere. Lists already starred are kept.                    |
+
+A screen can pick its own under This screen. The Favorites entry shows while the list has entities. With swipe between pages turned on, it is the first page a swipe reaches. Edit favorites on the page lists them with a remove button each, and the page offers to remove favorites Home Assistant no longer has. The star is in the media popup too. The page is not shown in edit mode.
 
 ## Interface scale, padding and sidebar width
 

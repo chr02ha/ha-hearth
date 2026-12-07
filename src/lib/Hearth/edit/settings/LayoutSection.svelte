@@ -6,13 +6,16 @@
 		'rail_position',
 		'swipe_navigation_mobile',
 		'swipe_navigation_desktop',
-		'phone_clock'
+		'phone_clock',
+		'favorites'
 	] as const satisfies readonly (keyof HearthConfig)[];
 </script>
 
 <script lang="ts">
 	import { lang } from '$lib/core/i18n';
-	import { railPositionOf, type RailPosition } from '../../config';
+	import { railPositionOf, type FavoritesScope, type RailPosition } from '../../config';
+	import { screenOverrides } from '$lib/core/app/screen';
+	import { favoritesOptions } from '../options';
 	import { hearthConfig, updateConfig } from '../../store';
 	import SelectField from '../SelectField.svelte';
 	import SettingsRow from '../SettingsRow.svelte';
@@ -40,6 +43,12 @@
 	function setSwipe(key: 'swipe_navigation_mobile' | 'swipe_navigation_desktop', enabled: boolean) {
 		updateConfig((config) => {
 			config[key] = enabled ? true : undefined;
+		});
+	}
+
+	function setFavorites(value: string) {
+		updateConfig((config) => {
+			config.favorites = value === 'mobile' ? undefined : (value as FavoritesScope);
 		});
 	}
 
@@ -95,6 +104,22 @@
 			checked={phoneClock}
 			label={$lang('hearth_clock_beside_the_top_page_buttons')}
 			onchange={setPhoneClock}
+		/>
+	</SettingsRow>
+	<SettingsRow
+		label={$lang('hearth_favorites')}
+		sub={$lang(
+			$screenOverrides.favorites === undefined
+				? 'hearth_favorites_sub'
+				: 'hearth_this_screen_uses_its_own'
+		)}
+	>
+		<SelectField
+			inline
+			label={$lang('hearth_favorites')}
+			value={$hearthConfig.favorites ?? 'mobile'}
+			options={favoritesOptions($lang)}
+			onchange={setFavorites}
 		/>
 	</SettingsRow>
 </SettingsSection>

@@ -6,7 +6,7 @@
 	import { currentRoom, goToPage, hearthConfig } from '../store';
 	import { searchAvailable } from '../visibility';
 	import { navigablePages } from '../pages';
-	import { favoritesOpen, favoritesPageOffered } from '../favorites';
+	import { favoritesOpen, favoritesPageOffered, favoritesShown } from '../favorites';
 	import Icon from '../Icon.svelte';
 	import EditToggle from './EditToggle.svelte';
 
@@ -45,8 +45,8 @@
 			<button
 				type="button"
 				class="tab pressable"
-				class:active={$favoritesOpen}
-				aria-current={$favoritesOpen ? 'page' : undefined}
+				class:active={$favoritesShown}
+				aria-current={$favoritesShown ? 'page' : undefined}
 				onclick={() => favoritesOpen.set(true)}
 			>
 				<Icon name="star" size={ICON.inline} />
@@ -57,8 +57,8 @@
 			<button
 				type="button"
 				class="tab pressable"
-				class:active={$currentRoom === room.id && !$favoritesOpen}
-				aria-current={$currentRoom === room.id && !$favoritesOpen ? 'page' : undefined}
+				class:active={$currentRoom === room.id && !$favoritesShown}
+				aria-current={$currentRoom === room.id && !$favoritesShown ? 'page' : undefined}
 				bind:this={tabs[room.id]}
 				onclick={() => goToPage(room.id)}
 			>

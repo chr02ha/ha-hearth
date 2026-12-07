@@ -15,6 +15,7 @@
 	} from '../../store';
 	import Icon from '../../Icon.svelte';
 	import { hiddenPages, navigablePages } from '../../pages';
+	import { favoritesOpen, favoritesPageOffered, favoritesShown } from '../../favorites';
 	import type { NavWidget } from './descriptor';
 
 	let { widget }: { widget: NavWidget } = $props();
@@ -38,14 +39,28 @@
 			})
 	}}
 >
+	{#if $favoritesPageOffered}
+		<!-- this browser's own list, ahead of the shared pages -->
+		<button
+			type="button"
+			class="nav-item pressable"
+			class:active={$favoritesShown}
+			aria-current={$favoritesShown ? 'page' : undefined}
+			use:Ripple={PRESS_RIPPLE}
+			onclick={() => favoritesOpen.set(true)}
+		>
+			<Icon name="star" size={ICON.control} />
+			<span class="nav-name">{$lang('hearth_favorites')}</span>
+		</button>
+	{/if}
 	{#each $navigablePages as room (room.id)}
 		<button
 			type="button"
 			class="nav-item pressable"
 			data-id={room.id}
-			class:active={$currentRoom === room.id}
+			class:active={$currentRoom === room.id && !$favoritesShown}
 			class:visibility-dimmed={$hearthEditMode && $hiddenPages.includes(room.id)}
-			aria-current={$currentRoom === room.id ? 'page' : undefined}
+			aria-current={$currentRoom === room.id && !$favoritesShown ? 'page' : undefined}
 			use:Ripple={PRESS_RIPPLE}
 			onclick={() => goToPage(room.id)}
 		>

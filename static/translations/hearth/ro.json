@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI Spotify",
 	"hearth_shortcuts_hint": "Chipuri pe card care pornesc o listă de redare, un album, un artist sau o piesă dintr-o atingere. Necesită SpotifyPlus pentru alegerea dispozitivului.",
 	"hearth_show_active_count_in_header": "Afișează numărul activelor în antet",
-	"hearth_show_favorites_page": "Afișează pagina de favorite",
-	"hearth_show_favorites_page_sub": "Entitățile marcate cu stea în fereastra lor, ca prima pagină la 900 px și mai îngust",
 	"hearth_show_more": "Afișează mai mult",
 	"hearth_show_seconds": "Afișează secundele",
 	"hearth_shown_while_the_switch_entity_reads": "Afișată cât timp entitatea comutator indică noapte. Această filă previzualizează tema de noapte.",

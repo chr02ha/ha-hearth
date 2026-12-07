@@ -1,12 +1,22 @@
 import { get } from 'svelte/store';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { FOLD_QUERY } from './breakpoints';
 import { parseFavorites } from './favorites';
 
 async function freshModules() {
 	vi.resetModules();
 	const store = await import('./store');
+	const screen = await import('$lib/core/app/screen');
 	const favorites = await import('./favorites');
-	return { ...store, ...favorites };
+	return { ...store, ...screen, ...favorites };
+}
+
+function stubWidth(narrow: boolean) {
+	vi.stubGlobal('matchMedia', (query: string) => ({
+		matches: narrow && query === FOLD_QUERY,
+		addEventListener() {},
+		removeEventListener() {}
+	}));
 }
 
 describe('parseFavorites', () => {
@@ -18,11 +28,11 @@ describe('parseFavorites', () => {
 					page: false
 				})
 			)
-		).toEqual({ entities: ['light.desk', 'switch.fan'], page: false });
+		).toEqual({ entities: ['light.desk', 'switch.fan'], pageOff: true });
 	});
 
-	it('starts empty with the page on from a missing or broken entry', () => {
-		const empty = { entities: [], page: true };
+	it('starts empty from a missing or broken entry', () => {
+		const empty = { entities: [], pageOff: false };
 		expect(parseFavorites(null)).toEqual(empty);
 		expect(parseFavorites('{oops')).toEqual(empty);
 		expect(parseFavorites('5')).toEqual(empty);
@@ -39,10 +49,11 @@ describe('favorites', () => {
 	it('starts from what this browser stored', async () => {
 		localStorage.setItem('hearthFavorites', JSON.stringify({ entities: ['light.desk'] }));
 		const { favorites } = await freshModules();
-		expect(get(favorites)).toEqual({ entities: ['light.desk'], page: true });
+		expect(get(favorites)).toEqual({ entities: ['light.desk'] });
 	});
 
 	it('stars, unstars and stores the list', async () => {
+		stubWidth(true);
 		const { favorites, toggleFavorite, favoritesPageOffered } = await freshModules();
 		expect(get(favoritesPageOffered)).toBe(false);
 
@@ -52,8 +63,7 @@ describe('favorites', () => {
 
 		expect(get(favorites).entities).toEqual(['switch.fan']);
 		expect(JSON.parse(localStorage.getItem('hearthFavorites')!)).toEqual({
-			entities: ['switch.fan'],
-			page: true
+			entities: ['switch.fan']
 		});
 		expect(get(favoritesPageOffered)).toBe(true);
 	});
@@ -78,11 +88,56 @@ describe('favorites', () => {
 		expect(get(currentRoom)).toBe('office');
 	});
 
-	it('keeps the list while the page is turned off', async () => {
-		const { favoritesPageOffered, showFavoritesPage, toggleFavorite } = await freshModules();
+	it('offers the star and the page at phone width only unless set otherwise', async () => {
+		stubWidth(false);
+		const { favoritesAvailable, favoritesPageOffered, setScreenOverride, toggleFavorite } =
+			await freshModules();
 		toggleFavorite('light.desk');
-		showFavoritesPage(false);
+		expect(get(favoritesAvailable)).toBe(false);
 		expect(get(favoritesPageOffered)).toBe(false);
+
+		setScreenOverride('favorites', 'all');
+		expect(get(favoritesAvailable)).toBe(true);
+		expect(get(favoritesPageOffered)).toBe(true);
+	});
+
+	it('follows the dashboard setting until this screen picks its own', async () => {
+		stubWidth(true);
+		const { favoritesAvailable, hearthConfig, setScreenOverride } = await freshModules();
+		expect(get(favoritesAvailable)).toBe(true);
+
+		hearthConfig.update((config) => ({ ...config, favorites: 'none' }));
+		expect(get(favoritesAvailable)).toBe(false);
+
+		setScreenOverride('favorites', 'mobile');
+		expect(get(favoritesAvailable)).toBe(true);
+	});
+
+	it('keeps the list and turns the page off for a screen that had hidden it', async () => {
+		stubWidth(true);
+		localStorage.setItem(
+			'hearthFavorites',
+			JSON.stringify({ entities: ['light.desk'], page: false })
+		);
+		const { favorites, favoritesPageOffered, screenOverrides } = await freshModules();
+		expect(get(favorites)).toEqual({ entities: ['light.desk'] });
+		expect(get(screenOverrides).favorites).toBe('none');
+		expect(get(favoritesPageOffered)).toBe(false);
+		expect(JSON.parse(localStorage.getItem('hearthFavorites')!)).toEqual({
+			entities: ['light.desk']
+		});
+	});
+
+	it('is not shown in edit mode or once the screen stops offering it', async () => {
+		stubWidth(true);
+		const { favoritesOpen, favoritesShown, setScreenOverride, toggleFavorite } =
+			await freshModules();
+		toggleFavorite('light.desk');
+		favoritesOpen.set(true);
+		expect(get(favoritesShown)).toBe(true);
+
+		setScreenOverride('favorites', 'none');
+		expect(get(favoritesShown)).toBe(false);
 	});
 
 	it('works for the session when storage throws', async () => {
@@ -95,7 +150,7 @@ describe('favorites', () => {
 			}
 		});
 		const { favorites, toggleFavorite } = await freshModules();
-		expect(get(favorites)).toEqual({ entities: [], page: true });
+		expect(get(favorites)).toEqual({ entities: [] });
 		toggleFavorite('light.desk');
 		expect(get(favorites).entities).toEqual(['light.desk']);
 	});

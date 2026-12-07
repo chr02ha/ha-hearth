@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "Spotify URI",
 	"hearth_shortcuts_hint": "Čipy na karte, ktoré jedným ťuknutím spustia playlist, album, interpreta alebo skladbu. Na výber zariadenia je potrebný SpotifyPlus.",
 	"hearth_show_active_count_in_header": "Zobraziť počet aktívnych v hlavičke",
-	"hearth_show_favorites_page": "Zobraziť stránku obľúbených",
-	"hearth_show_favorites_page_sub": "Entity označené hviezdičkou v ich okne, ako prvá stránka pri 900 px a užších",
 	"hearth_show_more": "Zobraziť viac",
 	"hearth_show_seconds": "Zobraziť sekundy",
 	"hearth_shown_while_the_switch_entity_reads": "Zobrazí sa, kým entita prepínača hlási noc. Táto karta zobrazuje náhľad nočnej témy.",

@@ -904,8 +904,6 @@
 	"hearth_shortcut_uri": "URI Spotify",
 	"hearth_shortcuts_hint": "Puces sur la carte qui lancent une liste de lecture, un album, un artiste ou un titre en un appui. Nécessite SpotifyPlus pour choisir l'appareil.",
 	"hearth_show_active_count_in_header": "Afficher le nombre d'actifs dans l'en-tête",
-	"hearth_show_favorites_page": "Afficher la page des favoris",
-	"hearth_show_favorites_page_sub": "Entités marquées d'une étoile dans leur fenêtre, en première page à 900 px et moins",
 	"hearth_show_more": "Afficher plus",
 	"hearth_show_seconds": "Afficher les secondes",
 	"hearth_shown_while_the_switch_entity_reads": "Affiché tant que l'entité de bascule indique la nuit. Cet onglet prévisualise le thème de nuit.",

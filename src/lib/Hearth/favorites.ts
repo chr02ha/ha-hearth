@@ -1,25 +1,33 @@
-import { derived, get, writable } from 'svelte/store';
+import { derived, get, readable, writable } from 'svelte/store';
+import { screenOverrides, setScreenOverride } from '$lib/core/app/screen';
+import { mediaQuery } from '$lib/ui/mediaQuery';
+import { FOLD_QUERY } from './breakpoints';
+import { screenSettings } from './screen';
 import { currentRoom, favoritesOpen, hearthEditMode } from './store';
 
 export { favoritesOpen };
 
 /*
  * Entities this browser starred from their popup, shown on a page of their
- * own on phone-width screens. Like the device name they belong to the
- * browser and never reach hearth.yaml.
+ * own. Like the device name the list belongs to the browser and never
+ * reaches hearth.yaml. Where the star and the page are offered is a
+ * dashboard setting each screen can override: nowhere, at phone width only,
+ * or on every screen.
  */
 
 export interface Favorites {
 	entities: string[];
-	/** False hides the page while keeping the list. */
-	page: boolean;
 }
 
 const STORAGE_KEY = 'hearthFavorites';
 const ENTITY_ID = /^[a-z0-9_]+\.[a-z0-9_]+$/;
 
-/** Reads the stored list, dropping whatever a hand edit or an older version left malformed. */
-export function parseFavorites(raw: string | null): Favorites {
+/**
+ * Reads the stored list, dropping whatever a hand edit or an older version
+ * left malformed. `pageOff` is the switch older versions kept beside the
+ * list, which hid the page on this screen.
+ */
+export function parseFavorites(raw: string | null): Favorites & { pageOff: boolean } {
 	let stored: Record<string, unknown> | null = null;
 	try {
 		stored = JSON.parse(raw ?? 'null');
@@ -31,16 +39,31 @@ export function parseFavorites(raw: string | null): Favorites {
 				(entity): entity is string => typeof entity === 'string' && ENTITY_ID.test(entity)
 			)
 		: [];
-	return { entities: [...new Set(entities)], page: stored?.page !== false };
+	return { entities: [...new Set(entities)], pageOff: stored?.page === false };
+}
+
+function save(next: Favorites) {
+	try {
+		localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+	} catch {
+		// storage blocked: the list still holds until the page reloads
+	}
 }
 
 function load(): Favorites {
+	let raw: string | null = null;
 	try {
-		return parseFavorites(localStorage.getItem(STORAGE_KEY));
+		raw = localStorage.getItem(STORAGE_KEY);
 	} catch {
 		// no window during SSR, or storage blocked by the browser
-		return parseFavorites(null);
 	}
+	const { entities, pageOff } = parseFavorites(raw);
+	if (pageOff) {
+		// the old switch becomes this screen's own choice, unless it has made one since
+		if (get(screenOverrides).favorites === undefined) setScreenOverride('favorites', 'none');
+		save({ entities });
+	}
+	return { entities };
 }
 
 export const favorites = writable<Favorites>(load());
@@ -48,11 +71,7 @@ export const favorites = writable<Favorites>(load());
 function store(change: (current: Favorites) => Favorites) {
 	const next = change(get(favorites));
 	favorites.set(next);
-	try {
-		localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-	} catch {
-		// storage blocked: the list still holds until the page reloads
-	}
+	save(next);
 }
 
 export function toggleFavorite(entity: string) {
@@ -71,21 +90,33 @@ export function removeFavorites(entities: string[]) {
 	}));
 }
 
-export function showFavoritesPage(show: boolean) {
-	store((current) => ({ ...current, page: show }));
-}
+// made on first subscription rather than at import, which can run before a window exists
+const narrow = readable(false, (set) => mediaQuery(FOLD_QUERY).subscribe(set));
 
-/** The page is offered while there is something on it and it is not turned off. */
+/** Whether this screen offers favorites at its current width: the star shows only then. */
+export const favoritesAvailable = derived(
+	[screenSettings, narrow],
+	([$settings, $narrow]) =>
+		$settings.favorites === 'all' || ($settings.favorites === 'mobile' && $narrow)
+);
+
+/** The page is offered while there is something on it; edit mode arranges shared pages only. */
 export const favoritesPageOffered = derived(
-	favorites,
-	($favorites) => $favorites.page && $favorites.entities.length > 0
+	[favoritesAvailable, favorites, hearthEditMode],
+	([$available, $favorites, $editing]) => $available && $favorites.entities.length > 0 && !$editing
+);
+
+/** The page is on screen in place of the current one. */
+export const favoritesShown = derived(
+	[favoritesPageOffered, favoritesOpen],
+	([$offered, $open]) => $offered && $open
 );
 
 // another page being picked leaves it (goToPage covers the page it covers),
-// and so do edit mode, which arranges shared pages only, and an emptied list
+// and so do edit mode and an emptied list
 const leave = (stay: unknown) => {
 	if (!stay) favoritesOpen.set(false);
 };
 currentRoom.subscribe(() => leave(false));
 hearthEditMode.subscribe((editing) => leave(!editing));
-favoritesPageOffered.subscribe(leave);
+favorites.subscribe(($favorites) => leave($favorites.entities.length));
