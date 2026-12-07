@@ -21,6 +21,7 @@ describe('CameraPlayer', () => {
 		const { player, image } = renderPlayer('contain');
 		await fireEvent.load(image);
 		expect(player.style.aspectRatio).toBe('1200 / 1600');
+		expect(player.style.getPropertyValue('--camera-ratio')).toBe('0.75');
 		expect(player.classList.contains('contain')).toBe(true);
 	});
 
@@ -28,6 +29,7 @@ describe('CameraPlayer', () => {
 		const { player, image } = renderPlayer();
 		await fireEvent.load(image);
 		expect(player.style.aspectRatio).toBe('');
+		expect(player.style.getPropertyValue('--camera-ratio')).toBe('');
 		expect(player.classList.contains('contain')).toBe(false);
 	});
 });

@@ -11,7 +11,5 @@
 <style>
 	.frame {
 		margin-top: 12px;
-		border-radius: var(--h-radius-sm);
-		overflow: hidden;
 	}
 </style>
